@@ -491,10 +491,16 @@ def _v4_verified_dense_csi_exclusions(
     return exclusions
 
 
-def _csv_inventory(path: Path, *, unique_field: str | None = None) -> tuple[int, int | None]:
+def _csv_inventory(
+    path: Path, *, unique_field: str | None = None, allow_empty: bool = False,
+) -> tuple[int, int | None]:
     with Path(path).open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if not reader.fieldnames:
+            if allow_empty:
+                stream.seek(0)
+                if not stream.read().strip():
+                    return 0, 0 if unique_field is not None else None
             raise ValueError(f"V4 schema CSV is missing a header: {path}")
         if unique_field is not None and unique_field not in reader.fieldnames:
             raise ValueError(f"V4 schema CSV lacks {unique_field!r}: {path}")
@@ -559,7 +565,11 @@ def _confirmatory_case_schema(
     association_path = case_root / "evaluation/target_associations.csv"
     roi_rows, roi_targets = _csv_inventory(roi_path, unique_field="target_id")
     complex_rows, _ = _csv_inventory(complex_path)
-    _, associated_targets = _csv_inventory(association_path, unique_field="target_id")
+    _, associated_targets = _csv_inventory(
+        association_path,
+        unique_field="target_id",
+        allow_empty=expected_phase == "h0",
+    )
     truth = json.loads(truth_path.read_text(encoding="utf-8"))
     payload = {
         "target_truth_association_count": int(associated_targets or 0),
@@ -571,7 +581,13 @@ def _confirmatory_case_schema(
         "causal_prefix_lineage_status": response.get("causal_prefix_lineage_status"),
     }
     branch_manifest_records: dict[str, Mapping[str, Any]] = {}
-    production_prefix = f"{case_root}/production/"
+    case_manifest_names = [
+        name for name in member_names if name.endswith("/case_manifest.json")
+    ]
+    if len(case_manifest_names) != 1:
+        raise ValueError("confirmatory archive requires one case manifest to identify Production members")
+    archive_case_root = case_manifest_names[0].rsplit("/case_manifest.json", 1)[0]
+    production_prefix = f"{archive_case_root}/production/"
     for name in member_names:
         if not name.startswith(production_prefix) or not name.endswith("/branch_manifest.json"):
             continue

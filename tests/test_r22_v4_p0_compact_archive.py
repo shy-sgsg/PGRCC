@@ -14,6 +14,10 @@ from scripts.phase_r.r22_v4_p0_compact_archive import (
     sha256_file,
     verify_p0_compact_archive,
 )
+from scripts.phase_r.r22_compact_archive import (
+    _confirmatory_case_schema,
+    _csv_inventory,
+)
 
 
 CASE_ROOT = "pipeline/cases/case-1"
@@ -232,3 +236,90 @@ def test_verifier_rejects_unsafe_member_paths_and_symlinks(tmp_path: Path):
         archive.writestr(info, b"target")
     with pytest.raises(ValueError, match="manifest missing|manifest|symlink"):
         verify_p0_compact_archive(symlink)
+
+
+def test_h0_empty_target_association_file_is_zero_rows_but_target_present_still_requires_header(
+    tmp_path: Path,
+):
+    association = tmp_path / "target_associations.csv"
+    association.write_text("\n", encoding="utf-8")
+
+    assert _csv_inventory(
+        association, unique_field="target_id", allow_empty=True,
+    ) == (0, 0)
+    with pytest.raises(ValueError, match="missing a header"):
+        _csv_inventory(association, unique_field="target_id")
+
+
+def test_confirmatory_archive_schema_recognizes_h0_to_marker_from_relative_member_paths(
+    tmp_path: Path,
+):
+    case_root = "pipeline/cases/h0-case"
+    values = {
+        "r22_run_manifest.json": json.dumps({
+            "phase": "h0",
+            "design": {"target_count": 0, "delay_error_ns": 0.0},
+        }).encode(),
+        f"{case_root}/case_manifest.json": b"{}\n",
+        "evaluation/task_metrics.csv": b"field\n",
+        "evaluation/parameter_metrics.csv": b"field\n",
+        "evaluation/target_associations.csv": b"\n",
+        "evaluation/track_level_metrics.csv": b"field\n",
+        "evaluation/h0_task_metrics.csv": b"field\n",
+        "evaluation/h0_false_alarm_metrics.csv": b"field\n",
+        f"{case_root}/r22_v4_output_evidence/target_complex_response.csv": b"target_id\n",
+        f"{case_root}/r22_v4_output_evidence/target_complex_response_manifest.json": json.dumps({
+            "status": "NOT_APPLICABLE_NO_TARGETS",
+            "delay_ns": 0.0,
+            "causal_prefix_lineage_status": "NOT_APPLICABLE_NO_CAUSAL_CORRECTION_METHODS",
+        }).encode(),
+        f"{case_root}/r22_v4_output_evidence/target_roi_manifest.csv": b"target_id\n",
+        f"{case_root}/r22_v4_output_evidence/adaptive_role_difference_diagnostic.csv": b"field\n",
+        f"{case_root}/r22_v4_output_evidence/truth_mapping_audit.json": b'{"status":"NOT_APPLICABLE_NO_TARGETS"}\n',
+    }
+    branch_roles = []
+    for branch, role in (("A0_ON", "ON"), ("A0_not_applicable_TO", "TO")):
+        base = f"{case_root}/production/{branch}/"
+        record = {"role": role}
+        if role == "TO":
+            record.update({
+                "v4_target_response_not_applicable": True,
+                "v4_execution_class": "internal_auxiliary_branch",
+                "v4_target_response_not_applicable_reason": (
+                    "H0 target_count=0; no target-only response source"
+                ),
+            })
+        values[base + "branch_manifest.json"] = json.dumps(record).encode()
+        values[base + "production.xml"] = b"<runtime/>\n"
+        values[base + "gmt_pipe_core.log"] = b"branch recorded\n"
+        branch_roles.append({"method_id": "A0", "role": role})
+        if role == "ON":
+            values[base + "result/debug/cfar_geometry_diagnostics.csv"] = b"valid_cut_count\n"
+            for period in range(1, 11):
+                values[base + f"result/detection_results_GMTI{period:02d}.csv"] = b"detection_id\n"
+            for filename in (
+                "track_association_accepts.csv", "track_detections.csv", "track_events.csv",
+                "track_frames.csv", "track_output_payloads.csv", "track_points.csv",
+                "track_results.csv", "track_states.csv",
+            ):
+                values[base + "track_debug_runs/run/" + filename] = b"field\n"
+
+    for name, content in values.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+    result = _confirmatory_case_schema(
+        tmp_path,
+        list(values),
+        {
+            "case_id": "h0-case",
+            "phase": "h0",
+            "target_count": 0,
+            "delay_error_ns": 0.0,
+            "branch_roles": branch_roles,
+        },
+    )
+
+    assert result["status"] == "PASS"
+    assert result["non_applicable_h0_branches"] == ["A0_not_applicable_TO"]
