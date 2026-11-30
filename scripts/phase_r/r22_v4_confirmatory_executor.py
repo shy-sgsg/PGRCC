@@ -1320,6 +1320,30 @@ def _load_json_object(path: Path) -> dict[str, Any]:
     return value
 
 
+def _runtime_area_config(area: Mapping[str, Any]) -> dict[str, Any]:
+    """Separate frozen Stage2 gate metadata from physical area-clutter inputs."""
+    if not isinstance(area, Mapping):
+        raise RuntimeError("registered area-clutter configuration is not a mapping")
+    physical_keys = set(runner.DEFAULT_AREA)
+    supplied_keys = set(area)
+    extra_keys = supplied_keys - physical_keys
+    missing_keys = physical_keys - supplied_keys
+    if extra_keys - {"runtime_gate"} or missing_keys:
+        raise RuntimeError(
+            "unregistered area-clutter fields: "
+            f"missing={sorted(missing_keys)} extra={sorted(extra_keys - {'runtime_gate'})}"
+        )
+    gate = area.get("runtime_gate")
+    if gate is not None and (not isinstance(gate, str) or not gate.strip()):
+        raise RuntimeError("registered area-clutter runtime_gate metadata is invalid")
+    physical = {key: area[key] for key in runner.DEFAULT_AREA}
+    if physical != runner.DEFAULT_AREA:
+        raise RuntimeError(
+            "registered physical area-clutter configuration differs from the Native CUDA runner"
+        )
+    return physical
+
+
 def validate_case_authorization(
     authorization: Mapping[str, Any] | None,
     registry: Mapping[str, Any] | None,
@@ -1371,8 +1395,7 @@ def validate_case_authorization(
     for key, value in actual_fields.items():
         if expected.get(key) != value:
             raise ValueError(f"runner case differs from registered identity: {key}")
-    if expected.get("area_clutter") != runner.DEFAULT_AREA:
-        raise ValueError("runner area-clutter configuration differs from registered V4 design")
+    _runtime_area_config(expected.get("area_clutter"))
     template_path = _resolve_path(template)
     config_path = _resolve_path(method_config)
     if template_path != Path(str(registry.get("scenario_template_path"))).resolve():
@@ -1965,7 +1988,7 @@ def execute_authorized_batches(
                     production_binary=production_binary,
                     template=Path(str(registry["scenario_template_path"])),
                     method_config_path=Path(str(registry["method_config_path"])),
-                    area=case["area_clutter"],
+                    area=_runtime_area_config(case["area_clutter"]),
                     v4_output_complete=True,
                     v4_confirmatory_authorization=authorization,
                     v4_confirmatory_registry=registry,

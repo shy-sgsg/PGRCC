@@ -578,8 +578,26 @@ def _h0_analysis(
             ),
         }
         endpoints.append(aggregate)
+    primary_complete = bool(endpoints) and all(
+        endpoint.get("primary_endpoint_status") == "EVALUABLE_COMPLETE"
+        for endpoint in endpoints
+    )
+    track_complete = bool(endpoints) and all(
+        endpoint.get("track_endpoint_status") == "EVALUABLE_COMPLETE"
+        for endpoint in endpoints
+    )
+    if not endpoints:
+        status = "NOT_EVALUABLE_NO_REGISTERED_METHODS"
+    elif primary_complete and track_complete:
+        status = "EVALUABLE_COMPLETE_H0_SEED_SET"
+    elif primary_complete:
+        status = "EVALUABLE_PRIMARY_H0_INCOMPLETE_TRACK_ENDPOINT"
+    else:
+        status = "INCOMPLETE_H0_SEED_SET"
     return {
-        "status": "EVALUABLE" if endpoints else "NOT_EVALUABLE_NO_REGISTERED_METHODS",
+        "status": status,
+        "primary_endpoint_status": "EVALUABLE_COMPLETE" if primary_complete else "INCOMPLETE",
+        "track_endpoint_status": "EVALUABLE_COMPLETE" if track_complete else "INCOMPLETE",
         "primary_endpoint": H0_PRIMARY_ENDPOINT,
         "independent_unit": "seed",
         "methods": endpoints,

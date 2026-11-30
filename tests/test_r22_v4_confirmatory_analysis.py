@@ -362,6 +362,9 @@ def test_confirmatory_analyzer_reads_verified_archives_and_keeps_endpoints_seed_
     assert result["analysis_status"] == "EVALUABLE_ARCHIVE_SET"
     assert result["case_count_archive_verified"] == 4
     assert result["h0"]["primary_endpoint"] == executor.H0_PRIMARY_ENDPOINT
+    assert result["h0"]["status"] == "EVALUABLE_COMPLETE_H0_SEED_SET"
+    assert result["h0"]["primary_endpoint_status"] == "EVALUABLE_COMPLETE"
+    assert result["h0"]["track_endpoint_status"] == "EVALUABLE_COMPLETE"
     target = result["target_present"]
     assert target["seed_level"]["seed_count_planned"] == 1
     assert target["seed_level"]["seed_count_evaluable"] == 1
@@ -404,6 +407,9 @@ def test_confirmatory_analyzer_fails_closed_on_missing_opportunity_and_track_row
     assert target_seed["status"] == "NOT_EVALUABLE_MISSING_OPPORTUNITY_RECORDS"
     h0_m1 = next(row for row in result["h0"]["methods"]
                  if row["method_id"] == "M1_CAUSAL_PREFIX")
+    assert result["h0"]["status"] == "EVALUABLE_PRIMARY_H0_INCOMPLETE_TRACK_ENDPOINT"
+    assert result["h0"]["primary_endpoint_status"] == "EVALUABLE_COMPLETE"
+    assert result["h0"]["track_endpoint_status"] == "INCOMPLETE"
     assert h0_m1["seed_any_event"]["event_seed_count"] == 1
     assert h0_m1["seed_any_event"]["one_sided_95pct_upper_bound"] is not None
     assert h0_m1["false_confirmed_track_event_rate"]["evaluable_seed_count"] == 0

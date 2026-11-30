@@ -105,6 +105,53 @@ def test_frozen_registry_is_exact_paired_and_default_denied(tmp_path):
         )
 
 
+def test_registered_area_gate_metadata_is_not_forwarded_as_physical_clutter_config(tmp_path):
+    registry = _registry(tmp_path)
+    area = registry["cases"][0]["area_clutter"]
+
+    assert area["runtime_gate"] == (
+        "measured_packets_and_samples_positive; power_and_correlation_pass_frozen_stage2_gate"
+    )
+    assert executor._runtime_area_config(area) == runner.DEFAULT_AREA
+    with pytest.raises(RuntimeError, match="unregistered area-clutter fields"):
+        executor._runtime_area_config({**area, "unregistered_physical_parameter": 1})
+
+
+def test_case_authorization_accepts_frozen_area_gate_metadata(tmp_path, monkeypatch):
+    registry, record, selected = _authorized_registry_and_record(tmp_path)
+    case = next(row for row in registry["cases"] if row["batch_id"] == selected[0])
+    stage2 = tmp_path / "stage2.bin"
+    production = tmp_path / "production.bin"
+    stage2.write_bytes(b"stage2")
+    production.write_bytes(b"production")
+    record["stage2_binary_sha256"] = executor.sha256_file(stage2)
+    record["production_binary_sha256"] = executor.sha256_file(production)
+    record["authorization_sha256"] = executor.authorization_digest(record)
+    monkeypatch.setattr(executor, "_probe_gpu_uuid", lambda: "GPU-test-uuid")
+
+    accepted = executor.validate_case_authorization(
+        record,
+        registry,
+        batch_id=case["batch_id"],
+        output_root=Path(registry["output_root"]),
+        phase=case["runner_phase"],
+        seed=int(case["seed"]),
+        speed_mps=float(case["speed_mps"]),
+        snr_db=float(case["snr_db"]),
+        delay_ns=float(case["delay_error_ns"]),
+        target_count=int(case["target_count"]),
+        period_count=int(case["period_count"]),
+        first_beam=int(case["first_beam"]),
+        beam_count=int(case["beam_count"]),
+        template=TEMPLATE,
+        method_config=METHOD_CONFIG,
+        stage2_binary=stage2,
+        production_binary=production,
+    )
+
+    assert accepted["status"] == "AUTHORIZED_FOR_SELECTED_BATCHES"
+
+
 def test_confirmatory_registry_fails_closed_when_seed_registry_digest_differs(tmp_path):
     design = json.loads(DESIGN.read_text(encoding="utf-8"))
     design["references"]["seed_registry_sha256"] = "0" * 64
