@@ -1,0 +1,42 @@
+{
+  "authorization_id": "PGRCC-R22-V4-PHASE-I-20261202-04",
+  "authorization_sha256": "1b3d03c9828b1f759dfe4467b84b9e246cc759ff92f0dc27888d448b56b5e86b",
+  "case_count": 240,
+  "case_state_map_sha256_after_rebind": "95e4f591bab9c636a113bdf7957bb6a988872e158d3d94f330900fe8771cf049",
+  "case_state_map_sha256_before_rebind": "95e4f591bab9c636a113bdf7957bb6a988872e158d3d94f330900fe8771cf049",
+  "checkpoint_backup_path": "/home/shy/AIR/SAR+AI/project/PGRCC/.worktrees/unknown-system-error-next-stage/outputs/r22_v4_confirmatory_phase_i_20261130_attempt_002/confirmatory_checkpoint_pre_resume_auth_20261202.json",
+  "checkpoint_backup_sha256": "f78f7a1d2e1feafeba0a26b9ca62a62102a99ccc1bd5a32c8bacf118cce86ea4",
+  "checkpoint_path": "/home/shy/AIR/SAR+AI/project/PGRCC/.worktrees/unknown-system-error-next-stage/outputs/r22_v4_confirmatory_phase_i_20261130_attempt_002/confirmatory_checkpoint.json",
+  "checkpoint_resume_validation": {
+    "case_count": 240,
+    "registry_sha256": "2879b4c4a5a14d537ee832ab2b787a06031e7a9d4bc070fafa94ede03868303b",
+    "status": "RESUME_VALID",
+    "verified_archive_count": 140
+  },
+  "checkpoint_sha256_after_rebind": "a76dcff0da3d44e96a0ded29be8e74112f46da3b8c7e86c1c2afa2a30064f6f1",
+  "checkpoint_sha256_before_rebind": "f78f7a1d2e1feafeba0a26b9ca62a62102a99ccc1bd5a32c8bacf118cce86ea4",
+  "design_sha256": "5f3cfa00f0409ea0129fea24b799bab8b6648cad2790d3accfe0c9399fb68455",
+  "evaluated_case_count": 140,
+  "event": "RESUME_IDENTITY_REBIND",
+  "execution_source_commit": "cc96389f3d9195f34cca3b0f37e45a37b339bc2a",
+  "new_cuda_case_started": false,
+  "planned_case_count": 100,
+  "previous_authorization_id": "PGRCC-R22-V4-PHASE-I-20261130-03",
+  "previous_authorization_sha256": "762d8152ac5d7f6a754141932d26303930f511e3a78e08d68b70fee6ad9e9f18",
+  "previous_pause": {
+    "after_case_id": "confirmatory__seed_1933014__vr_0d5__snr_20__delay_4ns__targets_20__periods_10",
+    "new_cuda_case_started": false,
+    "reason": "User instruction dated 2026-12-02 requires a separate consolidated authorization before any further confirmatory matrix case starts."
+  },
+  "reason": "Rebind the existing checkpoint authorization identity to the fresh report58 approval while preserving every case status, case identity, archive and evaluation record. The executor must still perform its built-in --resume validation and resource gate before starting the next case.",
+  "recorded_at_utc": "2026-12-02T11:52:57Z",
+  "registry_sha256": "2879b4c4a5a14d537ee832ab2b787a06031e7a9d4bc070fafa94ede03868303b",
+  "runtime_source_identity_sha256": "a882bb3e0685e171e9afd9bd6e401de65726ec2e03b6d1c023411ef8f063ec2f",
+  "schema_version": 1,
+  "selected_batch_count": 50,
+  "selected_batch_ids_sha256": "823c30ba0cb46d6ae3542bbab3164cfbaf0a20522c6818be1100ddf2d6241e66",
+  "selected_case_count": 100,
+  "selected_case_ids_sha256": "0f96ad6bbb6642e5822481e3d943980ac3d89ed42a4b0f5ea8a74a79ac10159b",
+  "status": "RESUME_AUTHORIZED_PREFLIGHT_PASSED",
+  "user_approval_interpretation": "The user replied “继续” after the fixed-scope report58 request; this is recorded as approval for exactly the 100 PLANNED cases and 50 batches in authorization PGRCC-R22-V4-PHASE-I-20261202-04."
+}
