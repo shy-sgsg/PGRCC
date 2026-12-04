@@ -1,8 +1,10 @@
 # PGRCC Phase R：研究审查与证据导航
 
+- **R22-V4 Phase I 最新状态（2026-12-04）：** 240/240 Native CUDA 确认 case 已完成并通过归档/身份核验。M1相对Fixed D3的位置主终点通过冻结的3 m MDE门，检测覆盖通过−1 pp非劣门；独立H0的假Detection及假确认航迹事件门在六个方法条件下均30/30失败，因此总体GMTI工作点未通过，`PERFORMANCE_VERIFIED=false`、`AI_ENTRY_GATE=FAIL`。本阶段不再追加CUDA。阅读[Phase I 结果报告59](R22/59_v4_phase_i_240_case_results_20261204.md)、[R22导航](R22/README.md)、[机器执行审计](R22/evidence/v4_phase_i/phase_i_final_execution_audit_20261204.json)、[统计结果](R22/evidence/v4_phase_i/analysis_final/r22_v4_confirmatory_analysis.json)和[清理台账](R22/evidence/v4_phase_i/phase_i_storage_cleanup_20261204.json)。项目占用19,502,084,096 bytes，低于20,000,000,000-byte最终上限；总纲blob保持不变。
+
 - **R22-V4 Phase H 当前状态（2026-11-28）：** 三类缺失schema Native CUDA size pilot已逐case执行，统计参数、seed范围和240-case/120-batch设计已冻结。逐case执行器现有完整分片归档、gzip-9回执、compact验证、断点续跑、20,000,000,000-byte最终项目保留门和独立峰值空间门；独立复审后新增首次执行衔接、receipt分析、清理中断恢复、授权内全case预算及case后实际占用检查，187项V4 CPU回归通过。最终CPU dry-run为240 case/120 batch、`NOT_AUTHORIZED`，未启动正式矩阵、Stage2、Production或AI。目标present +4 ns receipt预算是由P0成员清单生成的保守模型，不是新实测。四份旧CPU dry-run已由最新复审预检替代并按台账清理。详见[R22-V4 Phase H报告57](R22/57_v4_phase_h_size_pilots_and_matrix_freeze_20261128.md)、[R22导航](R22/README.md)、[最终冻结dry-run](R22/evidence/v4_phase_h/preflight_20261128_executor_reviewed/confirmatory_dry_run.json)和[ChatGPT审查提示词](R22/CHATGPT_REVIEW_REQUEST_V4_PHASE_H_FREEZE_READINESS_20261128.md)。正式矩阵仍需单独明确授权；研究总纲保持不变。
 
-更新日期：2026-11-28。本目录是 Phase R 的证据导航，不是独立的长期研究计划。总体主题、阶段安排与当前优先任务以[研究总纲](../RESEARCH_MASTER_PLAN.md)为准；方向变化记录于[研究决策日志](../RESEARCH_DECISION_LOG.md)。请区分理论推导、外部文献、软件测试、历史仿真和真实 CUDA Production 结果；它们不可互相替代。
+更新日期：2026-12-04。本目录是 Phase R 的证据导航，不是独立的长期研究计划。总体主题、阶段安排与当前优先任务以[研究总纲](../RESEARCH_MASTER_PLAN.md)为准；方向变化记录于[研究决策日志](../RESEARCH_DECISION_LOG.md)。请区分理论推导、外部文献、软件测试、历史仿真和真实 CUDA Production 结果；它们不可互相替代。
 
 - **R22-V4 Phase H 持续执行（2026-11-26，历史快照）：** 用户已固定确认性筛选参数；本地 seed registry 已审计并记录哈希及外部记录不可见限制。确认设计 CPU dry-run为240 case/120 batch，保持`NOT_AUTHORIZED`。真实三-schema Native CUDA size pilot已获授权，但新加的逐 case资源门根据历史 P0 完整输出峰值与保留余量在任何 case启动前暂停；本机可写卷空间不足，未运行Stage2、Production或CUDA。资源恢复前可继续的统计、seed、执行器和文档工作已完成；整体`PARTIALLY_BLOCKED`。阅读[56持续执行报告](R22/56_v4_phase_h_continuous_execution_20261126.md)、[资源预检](R22/evidence/v4_phase_h/resource_preflight_20261126.json)、[执行器 dry-run](R22/evidence/v4_phase_h/executor_dry_run_20261126.json)和[R22导航](R22/README.md)。研究总纲 blob保持不变。
 

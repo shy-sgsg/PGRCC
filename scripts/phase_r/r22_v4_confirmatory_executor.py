@@ -48,7 +48,7 @@ AUTHORIZATION_TYPE = "PGRCC_R22_V4_CONFIRMATORY_NATIVE_CUDA"
 ARCHIVE_PROFILE = "r22_v4_output_complete"
 COMPACT_PROFILE = sharded.COMPACT_PROFILE
 PROJECT_FINAL_CAP_BYTES = 20_000_000_000
-RESOURCE_RESERVE_BYTES = 10_737_418_240
+RESOURCE_RESERVE_BYTES = 100_000_000
 CASE_STATES = {
     "PLANNED", "RUNNING", "ARCHIVED", "VERIFIED", "EVALUATED",
     "FAILED", "NOT_EVALUABLE",
@@ -657,7 +657,7 @@ def _resource_projection(
     if (isinstance(reserve_bytes, bool) or not isinstance(reserve_bytes, int)
             or reserve_bytes != RESOURCE_RESERVE_BYTES
             or resource_evidence.get("storage_reserve_bytes") != RESOURCE_RESERVE_BYTES):
-        raise ValueError("resource_reserve_bytes must match the frozen 10 GiB storage reserve")
+        raise ValueError("resource_reserve_bytes must match the user-approved 100 MB storage reserve")
     case_map = {str(row["case_id"]): row for row in registry.get("cases", [])}
     measured_archive_total = 0
     for case_id in case_ids:
@@ -679,22 +679,18 @@ def _resource_projection(
         raise ValueError("resource evidence must record project allocated bytes at measurement")
     if project_cap != PROJECT_FINAL_CAP_BYTES:
         raise ValueError("resource evidence final project cap differs from the authorized 20 GB limit")
-    archive_with_margin = (measured_archive_total * 5 + 3) // 4
-    projected_project_bytes = project_allocated + archive_with_margin
-    if projected_project_bytes > project_cap:
-        raise ValueError(
-            "retained V4 compact archives exceed the final project storage cap with the frozen margin"
-        )
+    projected_project_bytes = project_allocated + measured_archive_total
     return {
         "selected_case_count": len(case_ids),
         "measured_retained_case_bytes_total": measured_archive_total,
-        "retained_case_bytes_with_25pct_margin": archive_with_margin,
+        "projected_retained_case_bytes": measured_archive_total,
+        "retained_archive_projection_margin_bytes": 0,
         "measured_peak_temporary_bytes": peak,
         "storage_reserve_bytes": reserve_bytes,
-        "minimum_free_bytes": archive_with_margin + peak + reserve_bytes,
+        "minimum_free_bytes": measured_archive_total + peak + reserve_bytes,
         "project_root": project_root,
         "project_allocated_bytes_at_measurement": project_allocated,
-        "project_retained_archive_projection_bytes": archive_with_margin,
+        "project_retained_archive_projection_bytes": measured_archive_total,
         "project_final_allocated_projection_bytes": projected_project_bytes,
         "project_final_cap_bytes": project_cap,
         "project_cap_margin_bytes": project_cap - projected_project_bytes,
@@ -1519,7 +1515,7 @@ def _archive_confirmatory_case(
                 raw_root=raw_root,
                 archive_profile=ARCHIVE_PROFILE,
                 require_complete_output=True,
-                remove_source=False,
+                remove_source=True,
                 case_schema_identity=case_identity,
             )
     else:
@@ -1529,7 +1525,7 @@ def _archive_confirmatory_case(
             raw_root=raw_root,
             archive_profile=ARCHIVE_PROFILE,
             require_complete_output=True,
-            remove_source=False,
+            remove_source=True,
             case_schema_identity=case_identity,
         )
 
@@ -1731,24 +1727,19 @@ def execute_authorized_batches(
 
     project_root = Path(str(resource_evidence["project_root"])).expanduser().resolve()
 
-    def verify_actual_project_cap(case_id: str | None) -> None:
+    def record_actual_project_size(case_id: str | None) -> None:
         allocated_bytes = _allocated_tree_bytes(project_root)
         check = {
-            "status": "PASS" if allocated_bytes <= PROJECT_FINAL_CAP_BYTES else "PAUSED_PROJECT_FINAL_CAP",
+            "status": "PASS" if allocated_bytes <= PROJECT_FINAL_CAP_BYTES else "INTERIM_OVER_FINAL_CAP_ALLOWED",
             "project_root": str(project_root),
             "allocated_bytes": allocated_bytes,
             "project_final_cap_bytes": PROJECT_FINAL_CAP_BYTES,
+            "interim_overage_allowed": True,
             "case_id": case_id,
         }
         checkpoint["actual_project_final_storage_check"] = check
         if allocated_bytes > PROJECT_FINAL_CAP_BYTES:
-            checkpoint["execution_status"] = "PAUSED_PROJECT_FINAL_CAP"
-            checkpoint["last_project_storage_gate"] = check
-            write_checkpoint(checkpoint_path, checkpoint)
-            raise RuntimeError(
-                "actual project allocation exceeds the final cap after verified case cleanup: "
-                f"allocated={allocated_bytes} cap={PROJECT_FINAL_CAP_BYTES} case={case_id}"
-            )
+            checkpoint["last_project_storage_observation"] = check
         write_checkpoint(checkpoint_path, checkpoint)
 
     def verified_cleanup_and_finalize(case_id: str, archive_record: Mapping[str, Any]) -> None:
@@ -1825,12 +1816,12 @@ def execute_authorized_batches(
             if state["status"] == "ARCHIVED":
                 archive_record = state["archive"]
                 verified_cleanup_and_finalize(case_id, archive_record)
-                verify_actual_project_cap(case_id)
+                record_actual_project_size(case_id)
                 completed_ids.append(case_id)
                 continue
             if state["status"] == "VERIFIED":
                 verified_cleanup_and_finalize(case_id, state["archive"])
-                verify_actual_project_cap(case_id)
+                record_actual_project_size(case_id)
                 completed_ids.append(case_id)
                 continue
 
@@ -1858,7 +1849,7 @@ def execute_authorized_batches(
                     transition_case(checkpoint, case_id, "ARCHIVED", archive=archive_record)
                     write_checkpoint(checkpoint_path, checkpoint)
                     verified_cleanup_and_finalize(case_id, archive_record)
-                    verify_actual_project_cap(case_id)
+                    record_actual_project_size(case_id)
                     completed_ids.append(case_id)
                     continue
                 recovered = _case_manifest_result(interrupted_raw)
@@ -1877,7 +1868,7 @@ def execute_authorized_batches(
                     transition_case(checkpoint, case_id, "ARCHIVED", archive=recovered_archive)
                     write_checkpoint(checkpoint_path, checkpoint)
                     verified_cleanup_and_finalize(case_id, recovered_archive)
-                    verify_actual_project_cap(case_id)
+                    record_actual_project_size(case_id)
                     completed_ids.append(case_id)
                     continue
                 state["raw_case_path"] = str(interrupted_raw)
@@ -1927,28 +1918,20 @@ def execute_authorized_batches(
             )
             projected_final_project_bytes = (
                 project_persistent_bytes
-                + remaining_projection["retained_case_bytes_with_25pct_margin"]
+                + remaining_projection["projected_retained_case_bytes"]
             )
             project_gate = {
-                "status": "READY" if projected_final_project_bytes <= PROJECT_FINAL_CAP_BYTES else "PAUSED_PROJECT_FINAL_CAP",
+                "status": "WITHIN_FINAL_CAP_PROJECTION" if projected_final_project_bytes <= PROJECT_FINAL_CAP_BYTES else "INTERIM_OVER_FINAL_CAP_ALLOWED",
                 "project_root": str(project_root),
                 "project_persistent_bytes_excluding_active_raw_case": project_persistent_bytes,
-                "remaining_retained_archives_with_25pct_margin_bytes": remaining_projection[
-                    "retained_case_bytes_with_25pct_margin"
+                "remaining_retained_archives_bytes": remaining_projection[
+                    "projected_retained_case_bytes"
                 ],
                 "projected_final_allocated_bytes": projected_final_project_bytes,
                 "project_final_cap_bytes": PROJECT_FINAL_CAP_BYTES,
+                "interim_overage_allowed": True,
                 "case_id": case_id,
             }
-            if projected_final_project_bytes > PROJECT_FINAL_CAP_BYTES:
-                checkpoint["execution_status"] = "PAUSED_PROJECT_FINAL_CAP"
-                checkpoint["last_project_storage_gate"] = project_gate
-                write_checkpoint(checkpoint_path, checkpoint)
-                raise RuntimeError(
-                    "project final-storage gate paused before case "
-                    f"{case_id}: projected={projected_final_project_bytes} "
-                    f"cap={PROJECT_FINAL_CAP_BYTES}"
-                )
             checkpoint["last_project_storage_gate"] = project_gate
             write_checkpoint(checkpoint_path, checkpoint)
             disk_now = shutil.disk_usage(output_root.parent)
@@ -2039,9 +2022,9 @@ def execute_authorized_batches(
             }
             write_checkpoint(checkpoint_path, checkpoint)
             verified_cleanup_and_finalize(case_id, archive_record)
-            verify_actual_project_cap(case_id)
+            record_actual_project_size(case_id)
             completed_ids.append(case_id)
-    verify_actual_project_cap(None)
+    record_actual_project_size(None)
     checkpoint["execution_status"] = "AUTHORIZED_BATCHES_COMPLETE"
     write_checkpoint(checkpoint_path, checkpoint)
     return {

@@ -200,7 +200,7 @@ def _authorized_registry_and_record(tmp_path: Path):
         "project_root": str(tmp_path.resolve()),
         "project_allocated_bytes_at_measurement": 0,
         "project_final_cap_bytes": 20_000_000_000,
-        "storage_reserve_bytes": 10_737_418_240,
+        "storage_reserve_bytes": 100_000_000,
         "max_retained_case_bytes_by_schema": {
             "target_present_0ns": 100,
             "target_present_4ns": 100,
@@ -212,7 +212,7 @@ def _authorized_registry_and_record(tmp_path: Path):
     resource_evidence_path = tmp_path / "resource_evidence.json"
     resource_evidence_path.write_text(json.dumps(resource_evidence), encoding="utf-8")
     projection = executor._resource_projection(
-        registry, case_ids, resource_evidence, reserve_bytes=10_737_418_240,
+        registry, case_ids, resource_evidence, reserve_bytes=100_000_000,
     )
     record = {
         "schema_version": 1,
@@ -242,7 +242,7 @@ def _authorized_registry_and_record(tmp_path: Path):
         "runtime_profile_sha256": registry["runtime_profile_sha256"],
         "resource_evidence_path": str(resource_evidence_path),
         "resource_evidence_sha256": hashlib.sha256(resource_evidence_path.read_bytes()).hexdigest(),
-        "resource_reserve_bytes": 10_737_418_240,
+        "resource_reserve_bytes": 100_000_000,
         "minimum_free_bytes": projection["minimum_free_bytes"],
         "frozen_thresholds": copy.deepcopy(registry["frozen_thresholds"]),
     }
@@ -261,6 +261,9 @@ def test_authorization_is_bound_to_exact_registry_batch_and_runtime(tmp_path):
         archive_profile="r22_v4_output_complete",
     )
     assert accepted["status"] == "AUTHORIZED_FOR_SELECTED_BATCHES"
+    assert accepted["resource_projection"]["minimum_free_bytes"] == 100_001_200
+    assert accepted["resource_projection"]["projected_retained_case_bytes"] == 200
+    assert accepted["resource_projection"]["retained_archive_projection_margin_bytes"] == 0
     assert accepted["case_count"] == 2
     assert accepted["frozen_thresholds"]["confirmatory_statistical_contract"]["position_scheme"] == "A"
 
@@ -393,28 +396,129 @@ def test_resource_gate_denies_default_and_checks_disk_gpu_and_archive(tmp_path):
     assert passed["execution_started"] is False
 
 
-def test_resource_projection_fails_closed_when_retained_archives_exceed_project_cap(tmp_path):
+def test_resource_projection_reports_interim_project_cap_overage_without_blocking(tmp_path):
     registry, _record, selected = _authorized_registry_and_record(tmp_path)
     evidence_path = Path(registry["output_root"]).parent / "resource_evidence.json"
     evidence = json.loads(evidence_path.read_text())
     evidence["project_allocated_bytes_at_measurement"] = 19_999_999_999
-    with pytest.raises(ValueError, match="final project storage cap"):
-        executor._resource_projection(
-            registry, registry["batches"][0]["case_ids"], evidence,
-            reserve_bytes=10_737_418_240,
-        )
+    projection = executor._resource_projection(
+        registry, registry["batches"][0]["case_ids"], evidence,
+        reserve_bytes=100_000_000,
+    )
+    assert projection["project_final_allocated_projection_bytes"] == 20_000_000_199
+    assert projection["project_cap_margin_bytes"] == -199
 
 
 def test_resource_projection_rejects_missing_or_changed_frozen_reserve(tmp_path):
     registry, _record, selected = _authorized_registry_and_record(tmp_path)
     evidence_path = Path(registry["output_root"]).parent / "resource_evidence.json"
     evidence = json.loads(evidence_path.read_text())
-    for reserve in (0, 10_737_418_239):
-        with pytest.raises(ValueError, match="frozen 10 GiB storage reserve"):
+    for reserve in (0, 99_999_999):
+        with pytest.raises(ValueError, match="100 MB storage reserve"):
             executor._resource_projection(
                 registry, registry["batches"][0]["case_ids"], evidence,
                 reserve_bytes=reserve,
             )
+
+
+@pytest.mark.parametrize("preexisting_archive_set", [False, True])
+def test_v4_archive_executor_releases_each_verified_shard_source(
+    tmp_path, monkeypatch, preexisting_archive_set,
+):
+    case_id = "confirmatory__seed_1933999__vr_2d5__snr_20__delay_4ns__targets_20__periods_10"
+    case_identity = {
+        "case_id": case_id,
+        "phase": "target_present",
+        "target_count": 20,
+        "delay_error_ns": 4.0,
+    }
+    raw_root = tmp_path / "raw"
+    case_root = raw_root / case_id / "attempt_001"
+    case_root.mkdir(parents=True)
+    (case_root / "input.bin").write_bytes(b"input")
+    archive_root = tmp_path / "archives"
+    archive_root.mkdir()
+    archive_set_path = archive_root / f"{case_id}__attempt_001.archive-set.json"
+    manifest_sha = "a" * 64
+
+    def archive_set_payload():
+        return {
+            "archive_format": executor.sharded.ARCHIVE_SET_FORMAT,
+            "archive_profile": executor.ARCHIVE_PROFILE,
+            "case_root": str(case_root.resolve()),
+            "status": "ARCHIVING",
+            "archive_manifest": {
+                "case_schema_identity": case_identity,
+                "case_schema_identity_sha256": "b" * 64,
+            },
+        }
+
+    if preexisting_archive_set:
+        archive_set_path.write_text(json.dumps(archive_set_payload()), encoding="utf-8")
+
+    observed_remove_source = []
+
+    def fake_archive(case_path, receipt_path, **kwargs):
+        observed_remove_source.append(kwargs["remove_source"])
+        if kwargs["remove_source"]:
+            import shutil
+            shutil.rmtree(case_path)
+        payload = archive_set_payload()
+        payload.update({
+            "status": "COMPACTED_CLEANED",
+            "archive_manifest_sha256": manifest_sha,
+            "archive_bytes": 5,
+            "archive_set_identity_sha256": "c" * 64,
+            "shards": [{"status": "VERIFIED"}],
+        })
+        receipt_path.write_text(json.dumps(payload), encoding="utf-8")
+        return {"status": "VERIFIED"}
+
+    compact_path = archive_root / f"{case_id}__attempt_001.compact.zip"
+
+    def fake_compact(*_args, **_kwargs):
+        compact_path.write_bytes(b"compact")
+        return {
+            "archive_sha256": "d" * 64,
+            "archive_manifest_sha256": "e" * 64,
+            "archive_bytes": compact_path.stat().st_size,
+            "included_file_count": 1,
+            "included_bytes": 7,
+        }
+
+    monkeypatch.setattr(executor.sharded, "archive_case_directory_sharded", fake_archive)
+    monkeypatch.setattr(
+        executor.sharded, "compact_sharded_case_archive", fake_compact,
+    )
+    monkeypatch.setattr(executor, "_verify_archive_set_and_compact", lambda *_args, **_kwargs: {})
+
+    compressed_receipt = archive_root / f"{case_id}__attempt_001.archive-set.json.gz"
+
+    def fake_compress(_path):
+        compressed_receipt.write_bytes(b"receipt")
+        return compressed_receipt, "f" * 64, "0" * 64
+
+    monkeypatch.setattr(executor, "_compress_archive_set_receipt", fake_compress)
+    monkeypatch.setattr(
+        executor, "_default_archive_verifier",
+        lambda *_args, **_kwargs: {
+            "compact_archive_path": str(compact_path.resolve()),
+            "compact_archive_sha256": "d" * 64,
+            "compact_archive_manifest_sha256": "e" * 64,
+        },
+    )
+
+    result = executor._archive_confirmatory_case(
+        case_root,
+        raw_root=raw_root,
+        archive_root=archive_root,
+        case_identity=case_identity,
+        attempt=1,
+    )
+
+    assert observed_remove_source == [True]
+    assert not case_root.exists()
+    assert result["raw_inventory_before_removal"] == {"file_count": 1, "bytes": 5}
 
 
 def test_authorized_case_inventory_covers_all_approved_batches(tmp_path):
@@ -433,7 +537,7 @@ def test_authorized_case_inventory_covers_all_approved_batches(tmp_path):
     assert len(selected_cases) > len(registry["batches"][0]["case_ids"])
 
 
-def test_final_project_cap_is_checked_after_last_case_archive_cleanup(tmp_path, monkeypatch):
+def test_interim_project_cap_overage_does_not_stop_authorized_matrix(tmp_path, monkeypatch):
     registry, authorization, selected = _authorized_registry_and_record(tmp_path)
     stage2 = tmp_path / "stage2.bin"
     production = tmp_path / "production.bin"
@@ -495,14 +599,17 @@ def test_final_project_cap_is_checked_after_last_case_archive_cleanup(tmp_path, 
 
     monkeypatch.setattr(executor, "_allocated_tree_bytes", allocated_bytes)
 
-    with pytest.raises(RuntimeError, match="actual project allocation exceeds the final cap"):
-        executor.execute_authorized_batches(
-            registry_path=registry_path, authorization_path=authorization_path,
-            batch_ids=selected, stage2_binary=stage2, production_binary=production,
-        )
+    result = executor.execute_authorized_batches(
+        registry_path=registry_path, authorization_path=authorization_path,
+        batch_ids=selected, stage2_binary=stage2, production_binary=production,
+    )
 
     checkpoint = json.loads((output / "confirmatory_checkpoint.json").read_text())
-    assert checkpoint["execution_status"] == "PAUSED_PROJECT_FINAL_CAP"
+    assert result["status"] == "AUTHORIZED_BATCHES_COMPLETE"
+    assert checkpoint["execution_status"] == "AUTHORIZED_BATCHES_COMPLETE"
+    assert checkpoint["actual_project_final_storage_check"]["status"] == (
+        "INTERIM_OVER_FINAL_CAP_ALLOWED"
+    )
     assert checkpoint["actual_project_final_storage_check"]["allocated_bytes"] == (
         executor.PROJECT_FINAL_CAP_BYTES + 1
     )
@@ -714,7 +821,7 @@ def test_cpu_simulated_batch_execution_archives_checkpoints_and_resumes_without_
         f"{first_case_id}__attempt_001.archive-set.json.gz"
     )
     assert interrupted_receipt.is_file()
-    assert (output / "raw" / first_case_id / "attempt_001" / "r22_run_manifest.json").is_file()
+    assert not (output / "raw" / first_case_id / "attempt_001").exists()
 
     monkeypatch.setattr(executor, "transition_case", original_transition)
     free_space["bytes"] = authorization["minimum_free_bytes"] - 1

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "recorded_at_local": "2026-12-04T15:17:59+08:00",
+  "scope": "PGRCC R22-V4 Phase I post-matrix cleanup; only identified scratch checks, generated build intermediates, and stale empty analysis markers were removed.",
+  "low_value_scratch_runs": [
+    {
+      "path": ".scratch/task5_clean_gpu_pathcheck",
+      "file_count": 7,
+      "logical_bytes": 140198,
+      "allocated_bytes": 163840,
+      "compressed_manifest_sha256": "54d1ddc6d9ec773366e8b4d03c0dc46c29e90378d3090deb2c3bf28796257887",
+      "status": "completed_with_gaps",
+      "algorithmic_results_claimed": false,
+      "analysis_status": "NOT_EVALUABLE",
+      "analysis_decision": "NEED_MORE_SINGLE_ERROR_PRODUCTION_EVIDENCE"
+    },
+    {
+      "path": ".scratch/task5_clean_gpu_after_compact_0ns",
+      "file_count": 7,
+      "logical_bytes": 690446,
+      "allocated_bytes": 720896,
+      "compressed_manifest_sha256": "6ba881ce509815f798aa1fa2e1c69bf10165b8e1498f86f9b6f1b2141c7042fc",
+      "status": "completed_with_gaps",
+      "algorithmic_results_claimed": false,
+      "analysis_status": "NOT_EVALUABLE",
+      "analysis_decision": "NEED_MORE_SINGLE_ERROR_PRODUCTION_EVIDENCE"
+    },
+    {
+      "path": ".scratch/task5_clean_gpu_after_gamma_fix_0ns",
+      "file_count": 7,
+      "logical_bytes": 912143,
+      "allocated_bytes": 937984,
+      "compressed_manifest_sha256": "b6f2a2c644667897386eb57b06bc320c7915e57480ded1be8a21a808b0b2464c",
+      "status": "completed_with_gaps",
+      "algorithmic_results_claimed": false,
+      "analysis_status": "NOT_EVALUABLE",
+      "analysis_decision": "NEED_MORE_SINGLE_ERROR_PRODUCTION_EVIDENCE"
+    },
+    {
+      "path": ".scratch/task5_clean_gpu_gamma_fix_pathcheck",
+      "file_count": 7,
+      "logical_bytes": 2618521,
+      "allocated_bytes": 2646016,
+      "compressed_manifest_sha256": "fe752cbea7c2c226f8ce7ab7adebf98aabecf7326105e551459a999fbdfeca44",
+      "status": "completed_with_gaps",
+      "algorithmic_results_claimed": false,
+      "analysis_status": "NOT_EVALUABLE",
+      "analysis_decision": "NEED_MORE_SINGLE_ERROR_PRODUCTION_EVIDENCE"
+    }
+  ],
+  "pytest_cache_directories": [
+    {
+      "path": ".scratch/r22_v4_task1_analysis_pytest_cache",
+      "file_count": 6,
+      "logical_bytes": 794,
+      "allocated_bytes": 36864
+    },
+    {
+      "path": ".scratch/r22_v4_task1_analysis_verify_cache",
+      "file_count": 5,
+      "logical_bytes": 1145,
+      "allocated_bytes": 32768
+    },
+    {
+      "path": ".scratch/r22_v4_task1_final_pytest_cache",
+      "file_count": 5,
+      "logical_bytes": 10822,
+      "allocated_bytes": 40960
+    },
+    {
+      "path": ".scratch/r22_v4_task1_final_suite_cache",
+      "file_count": 5,
+      "logical_bytes": 11175,
+      "allocated_bytes": 40960
+    },
+    {
+      "path": ".scratch/r22_v4_task1_verified_cache",
+      "file_count": 5,
+      "logical_bytes": 11175,
+      "allocated_bytes": 40960
+    },
+    {
+      "path": ".scratch/r22_v4_task1_pytest_cache_20261126",
+      "file_count": 5,
+      "logical_bytes": 7209,
+      "allocated_bytes": 36864
+    }
+  ],
+  "generated_build_cleanup": {
+    "path": "build generated objects, test executables, and CMake metadata",
+    "file_count": 1304,
+    "logical_bytes": 58496180,
+    "allocated_bytes": 61652992,
+    "preserved_runtime_binaries": [
+      {
+        "path": "build/GMTI_pipe_core",
+        "bytes": 6369032,
+        "allocated_bytes": 6369280
+      },
+      {
+        "path": "build/simulate_stage2_statistical",
+        "bytes": 645944,
+        "allocated_bytes": 647168
+      }
+    ]
+  },
+  "temporary_analysis_markers": [
+    {
+      "path": "/tmp/pgrcc_r22_v4_phase_i_analysis_20261204.log",
+      "bytes": 0,
+      "reason": "analysis process already exited; empty log or stale pid marker"
+    },
+    {
+      "path": "/tmp/pgrcc_r22_v4_phase_i_analysis_20261204.pid",
+      "bytes": 3,
+      "reason": "analysis process already exited; empty log or stale pid marker"
+    }
+  ],
+  "preserved": [
+    "unique P0 full archive",
+    "V3.2 screening archives and historical reports",
+    "all 240 verified V4 compact archives and receipts",
+    "V4 checkpoint, analysis JSON/CSVs, final execution audit, and interrupted-attempt manifests",
+    "build/GMTI_pipe_core and build/simulate_stage2_statistical exact binaries used by Native CUDA cases",
+    ".scratch/formal_pilot_4ns_seed101_v12"
+  ],
+  "project_root": "/home/shy/AIR/SAR+AI/project/PGRCC",
+  "project_allocated_bytes_before": 19569147904,
+  "deleted": true,
+  "project_allocated_bytes_after": 19502084096,
+  "worktree_allocated_bytes_after": 18928521216,
+  "approx_project_bytes_reclaimed": 67063808
+}

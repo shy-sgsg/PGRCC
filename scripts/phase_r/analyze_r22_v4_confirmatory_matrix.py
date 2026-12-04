@@ -96,10 +96,12 @@ def _truthy(value: Any, *, default: bool | None = None) -> bool:
 
 def _validate_evaluation_row_identity(
     tables: Mapping[str, Sequence[Mapping[str, Any]]], *, case_id: str, seed: int,
+    case_ids_by_table: Mapping[str, str] | None = None,
 ) -> None:
     for table_name, rows in tables.items():
+        expected_case_id = (case_ids_by_table or {}).get(table_name, case_id)
         for index, row in enumerate(rows, start=2):
-            if str(row.get("case_id", "")).strip() != case_id:
+            if str(row.get("case_id", "")).strip() != expected_case_id:
                 raise ValueError(f"{case_id}/{table_name}:{index}: case_id does not match archive")
             if _integer(row.get("seed")) != seed:
                 raise ValueError(f"{case_id}/{table_name}:{index}: seed does not match registry")
@@ -196,6 +198,40 @@ def _read_verified_case(
         if len(case_manifests) != 1:
             raise ValueError(f"{case_id}: archive must contain exactly one case manifest")
         case_root = case_manifests[0].rsplit("/case_manifest.json", 1)[0]
+        case_manifest = json.loads(stream.read(case_manifests[0]))
+        evaluation_case_ids: dict[str, str] = {}
+        if case.get("phase") == "h0":
+            source_case_id = str(case_manifest.get("case_id", "")).strip()
+            source_case = case_manifest.get("case")
+            scene_override = (
+                source_case.get("scene_identity_override")
+                if isinstance(source_case, Mapping) else None
+            )
+            if not source_case_id or not isinstance(scene_override, Mapping):
+                raise ValueError(f"{case_id}: H0 case manifest lacks source scene identity")
+            expected_override = {
+                "case_id": case_id,
+                "seed": int(case["seed"]),
+                "target_count": int(case["target_count"]),
+                "delay_error_ns": float(case["delay_error_ns"]),
+                "radial_speed_mps": float(case["speed_mps"]),
+                "period_count": int(case["period_count"]),
+            }
+            for key, expected in expected_override.items():
+                actual = scene_override.get(key)
+                if isinstance(expected, float):
+                    actual_value = _finite(actual)
+                    matches = actual_value == expected
+                else:
+                    actual_value = _integer(actual) if key != "case_id" else str(actual).strip()
+                    matches = actual_value == expected
+                if not matches:
+                    raise ValueError(
+                        f"{case_id}: H0 scene identity override disagrees for {key}"
+                    )
+            evaluation_case_ids = {
+                "h0_task": source_case_id,
+            }
         run_manifest = json.loads(stream.read("r22_run_manifest.json"))
         if run_manifest.get("case_id") not in (None, case_id):
             raise ValueError(f"{case_id}: R22 run manifest identity disagrees")
@@ -214,6 +250,7 @@ def _read_verified_case(
         }
         _validate_evaluation_row_identity(
             table, case_id=case_id, seed=int(case["seed"]),
+            case_ids_by_table=evaluation_case_ids,
         )
         branch_manifests: list[dict[str, Any]] = []
         for name in stream.namelist():

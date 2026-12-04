@@ -82,6 +82,23 @@ def _write_case_archive(
     case_id = case["case_id"]
     case_root = f"pipeline/cases/{case_id}"
     phase = case["phase"]
+    evaluation_case_id = case_id
+    case_manifest = {"case_id": case_id}
+    if phase == "h0":
+        evaluation_case_id = f"r22_multi_target__source_{case_id}"
+        case_manifest = {
+            "case_id": evaluation_case_id,
+            "case": {
+                "scene_identity_override": {
+                    "case_id": case_id,
+                    "seed": case["seed"],
+                    "target_count": case["target_count"],
+                    "delay_error_ns": case["delay_error_ns"],
+                    "radial_speed_mps": case["speed_mps"],
+                    "period_count": case["period_count"],
+                },
+            },
+        }
     method_ids = ["A0"] if phase == "h0" and case["delay_error_ns"] == 0.0 else (
         ["C0", "FIXED_D3", "HUBER_D3_CAUSAL_PREFIX", "M1_CAUSAL_PREFIX", "PK_KNOWN"]
         if phase == "h0" else ["M1_CAUSAL_PREFIX", "R22_R9_Fixed_D3"]
@@ -94,7 +111,7 @@ def _write_case_archive(
             "phase": "confirmatory" if phase == "target_present" else "h0",
             "design": {"seed": case["seed"], "target_count": case["target_count"]},
         }).encode(),
-        f"{case_root}/case_manifest.json": json.dumps({"case_id": case_id}).encode(),
+        f"{case_root}/case_manifest.json": json.dumps(case_manifest).encode(),
     }
     for method in method_ids:
         output_method = method_alias.get(method, method)
@@ -180,7 +197,7 @@ def _write_case_archive(
             count = 1 if method in {"M1_CAUSAL_PREFIX", "R22_R9_Fixed_D3"} and case["delay_error_ns"] == 4.0 else 0
             missing_track = missing_h0_track_output and method == "M1_CAUSAL_PREFIX" and case["delay_error_ns"] == 4.0
             h0_rows.append({
-                "case_id": case_id, "seed": case["seed"], "method_id": output_method,
+                "case_id": evaluation_case_id, "seed": case["seed"], "method_id": output_method,
                 "mode": "not_applicable", "role": "ON",
                 "status": "EVALUABLE_DESCRIPTIVE_H0_SEED", "valid_period_count": case["period_count"],
                 "h0_event_count": count,
