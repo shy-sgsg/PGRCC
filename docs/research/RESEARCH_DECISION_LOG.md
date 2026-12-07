@@ -452,3 +452,12 @@
 - **源码/数据边界：** case执行commit分布为`f7f189171f5ab1aaeecc010bf565c4aef75a60c1` 100例、`72291e38bdea795b940f4a14c633d5b15c2a484a` 139例、`f94dc43038763809413c25c885be0a99146fd9f8` 1例。239例的17项per-case源码哈希与冻结registry一致；唯一差异是H0 seed1936001、0 ns的`r22_compact_archive.py`。三个编排源码未逐case写入source map。完整240个compact archive留在本机未上传GitHub；远端ChatGPT不得声称已读取本机二进制归档或原始IQ。
 - **科研裁决：** 结果对M1位置精度提供了冻结门内的正向筛选证据，但共同检测覆盖略低且通过非劣门；所有方法H0假警与假确认航迹门失败，使总体工作点不通过。建议先审查检测→cluster→TrackManager的假警链，再由用户决定是否开展限定诊断；本阶段不追加CUDA、不启动AI，`AI_ENTRY_GATE=FAIL`。
 - **存储清理：** 删除四组低价值旧路径/冒烟结果、六个pytest缓存及非运行时构建中间文件，保留实际Stage2/Production二进制、P0、V3.2历史归档和全部V4归档。回收约67,063,808 bytes；项目allocated size为19,502,084,096 bytes，低于20,000,000,000 bytes。详情见[结果报告59](phase_r/R22/59_v4_phase_i_240_case_results_20261204.md)、[执行审计](phase_r/R22/evidence/v4_phase_i/phase_i_final_execution_audit_20261204.json)、[统计结果](phase_r/R22/evidence/v4_phase_i/analysis_final/r22_v4_confirmatory_analysis.json)及[清理台账](phase_r/R22/evidence/v4_phase_i/phase_i_storage_cleanup_20261204.json)。
+
+## 2026-12-07｜R23 密云实测通道幅相与时延筛查
+
+- **决策编号与身份：** `D-2026-12-07-R23-REAL-DATA-CHANNEL-SCREEN`；执行启动时PGRCC HEAD `7823e2c49b4cb886d2e8066ac14abb5f1150bbec`；研究总纲blob `e637e3769bde7814298ff012d0f42301884e2985` 未修改。
+- **范围：** Native CUDA单波位、256 PRT诊断一次；四组真实记录各读取首个512 MiB分片，共2 GiB/125个分片，并只保留文件清单与首分片哈希。原始IQ未复制、未上传。没有修改7kg生产算法或原配置；临时XML只启用无参考诊断。
+- **真实时延筛查：** 56个波位块的C1/C2 D1、D2、D3中位数分别为0.397、0.388、0.393 ns；三者的P10–P90范围约−0.53至1.90 ns，56/56样本`R²<0.5`。C1/C2互相关中位有效时延0.521 ns。上述估计源于相同场景回波，缺少硬件真值，不能据此称某方法更准、进行方法排名，或认定0.39 ns为真实硬件时延。M1仿真分数延迟模型未在实测系统上验证。
+- **Production诊断：** `ctdr_static_residual` 输出相对相位−2.781 rad、`|C1/C2|=0.701`、coherence 0.962、RMSE 0.281 rad；`reference_valid=false`、`applied=false`，没有估计通道时延，也未应用校正。单波位CSI功率下降只作杂波/噪声处理诊断，无目标真值，不解释为任务收益。
+- **评价边界：** 7kg目录无Git身份，runtime报告`git_commit=unknown`；二进制与源码哈希已记录，但编译对应关系`NOT_VERIFIED`。`PERFORMANCE_VERIFIED=false`。
+- **方向建议：** 当前不判定D1/D2/D3/M1优劣，不启动AI。下一步优先确认实际通道映射和几何，建立独立宽带参考（内部耦合/已知注入信号或测量过的校准目标），再对频响/群时延作留出验证。详见[R23实测简报](phase_r/R23/R23_REAL_DATA_CHANNEL_CALIBRATION_REPORT.md)、[执行manifest](phase_r/R23/R23_EXECUTION_MANIFEST.json)及[ChatGPT审查请求](phase_r/R23/CHATGPT_REVIEW_REQUEST.md)。

@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "task": "R23 Miyun real-data inter-channel amplitude/phase and delay screening",
+  "execution_date_local": "2026-12-07",
+  "research_master_plan": {
+    "path": "docs/research/RESEARCH_MASTER_PLAN.md",
+    "blob_sha1": "e637e3769bde7814298ff012d0f42301884e2985",
+    "modified": false
+  },
+  "pgrcc": {
+    "repository": "https://github.com/shy-sgsg/PGRCC",
+    "branch": "codex/unknown-system-error-next-stage",
+    "analysis_start_head": "7823e2c49b4cb886d2e8066ac14abb5f1150bbec",
+    "analysis_scripts_were_uncommitted_during_execution": true
+  },
+  "raw_data": {
+    "local_path": "omitted from public evidence",
+    "raw_iq_copied_or_uploaded": false,
+    "recorded_dat_shards_total": 125,
+    "recorded_dat_bytes_total": 66412609536,
+    "additional_mission_out_file_bytes_excluded": 44061280,
+    "sampled_shards": 4,
+    "sampled_bytes": 2147483648,
+    "sampled_scope": "first 512 MiB shard of each of four capture groups; wave positions 2 through 15",
+    "unread_shards": 121,
+    "unread_shards_hashed": false,
+    "protocol_assumptions": {
+      "header_bytes": 256,
+      "packet_bytes": 131328,
+      "samples_per_prt": 8192,
+      "channels": 4,
+      "sample_format": "little-endian int16 I/Q",
+      "sample_rate_hz_from_replay_config": 120000000
+    },
+    "sampled_input_manifest_original_sha256_before_path_redaction": "e2b4bf6d800632e52119c19d9ce80298a8ce1a2ea0ce73820968a0b72cc3262c",
+    "sampled_input_manifest_public_sha256": "03c7c842e0894dbe5b78869885603565691eeb95ca0dc6b68ae8076dc72a428c",
+    "sampled_input_sha256": [
+      {
+        "filename": "245kmMMTI20261120222139_1.dat",
+        "bytes": 536870912,
+        "sha256": "b9ae4f784d92c9c2211c15385b401bdba7cd9b513216cf8f2f3d0e0f2d70c0be"
+      },
+      {
+        "filename": "245kmMMTI20261120222543_1.dat",
+        "bytes": 536870912,
+        "sha256": "255d073ffbab38d462e88029d4191a4600c0fb8ee10f094f37b45d4ab3a43881"
+      },
+      {
+        "filename": "245kmMMTI20261120222938_1.dat",
+        "bytes": 536870912,
+        "sha256": "61d268f90b14edc29c742be87392dcd209bef69dfa7caa2f1ffc617a24cadc9a"
+      },
+      {
+        "filename": "245kmMMTI20261120223329_1.dat",
+        "bytes": 536870912,
+        "sha256": "354a2c81c5089da08c6cf448b56978df599b1cb94c2018b0118d61922d567d7f"
+      }
+    ],
+    "screen_validation": {
+      "complete_prts": 16352,
+      "selected_complete_wave_blocks": 56,
+      "per_capture_selected_wave_positions": "2..15",
+      "prt_counter_discontinuities": 0,
+      "trailing_partial_bytes_per_sampled_shard": 2048
+    }
+  },
+  "production_single_wave": {
+    "run_id": "20261207_122232_398508",
+    "case_id": "miyun_single_wave_diagnostic",
+    "result_id": "GMTI01",
+    "mode": "Native CUDA local-test, runtime debug, diagnostics on",
+    "input": "LOCAL_RAW_ROOT/245kmMMTI20261120222139_1.dat",
+    "selected_wave_position": 1,
+    "prt_count": 256,
+    "channels_read": [
+      1,
+      2
+    ],
+    "runtime_status": "normal_exit",
+    "return_code": 0,
+    "executable": {
+      "local_relative_path": "build-cuda/GMTI_pipe_core",
+      "bytes": 6945400,
+      "sha256": "213a87bb52d0eba03bd23885adcfad8476c157bc6dc982c69321c6d2b722174b"
+    },
+    "git_commit_recorded_by_runtime": "unknown",
+    "temporary_config": {
+      "local_path": "LOCAL_TEMP_ROOT/miyun_single_wave_diagnostic.xml",
+      "original_sha256_before_path_redaction": "e67a963661fb658e0f3d669c799cd01f767712be85eec67d38748758e1781bc3",
+      "public_sha256": "c9e433f34d3de1842ce823e737214430eaee6a33a41a4698e418f481d2e842e9"
+    },
+    "base_replay_config": {
+      "local_relative_path": "configs/data_replay/gmti_type2_miyun_1125.xml",
+      "sha256": "cca64a0ef4b495b9334a31b026dd6bef25013beaeccc3538594de79f3bf345ca"
+    },
+    "key_source_files_sha256": {
+      "include/channel_calibration.hpp": "1800639fc1607a9eb49074436e9a8432287df6ce0b9e8d8336fc1aeae1a65c04",
+      "src/processOnePeriod.cpp": "1c32ce1e323f5a9bd5fa10a1f93c0bdcaa370537fd5e5127450436414dea055b",
+      "src/dbs/NewProtocolReader.cpp": "f220819c111accccc6ed3ad890e145f0dbd3d1037a40b39737ecd592d5e33df3",
+      "src/runtime_diagnostics.cpp": "b1c408a4d9ee0141034312ac878021449bbfb6c84211ad887080b1940b28247c",
+      "include/config_structs.hpp": "c637f3e369f2bf6b0a88eda8633698ba97437a3ae65608fc81fb6e18a1efa986"
+    },
+    "source_to_binary_build_identity": "not independently verified; local source tree has no Git commit",
+    "channel_calibration": {
+      "method": "ctdr_static_residual",
+      "enabled_in_derived_diagnostic_config": true,
+      "reference_valid": false,
+      "valid": true,
+      "applied": false,
+      "status": "diagnostic_only_reference_required",
+      "phase_bias_rad": -2.7810313200199,
+      "phase_bias_deg": -159.341357330837,
+      "relative_gain_abs": 0.701313117770037,
+      "coherence": 0.96200028596571,
+      "residual_rmse_rad": 0.281409372422285,
+      "sample_count": 3314,
+      "inlier_count": 1054,
+      "delay_estimated": false,
+      "range_shift_gate_enabled": false
+    },
+    "csi_diagnostic_ca_roi_db": {
+      "active_support_unmasked": 5.40063738617339,
+      "strong_power_top_1_percent": 7.56336718475662,
+      "strong_power_top_0_1_percent": 10.6501708808427,
+      "target_truth_available": false
+    },
+    "detection_rows_written": 0,
+    "detection_truth_evaluable": false,
+    "algorithm_log_available": false,
+    "timing_is_benchmark": false,
+    "timing_note": "run_manifest start/end span ~5.05 s; timing_metrics end-to-end reports ~45.30 s and main_total uses an invalid 1970 start timestamp"
+  },
+  "gpu_preflight": {
+    "model": "RTX 3050 Laptop GPU",
+    "memory_total_mib": 4096,
+    "memory_used_mib": 2464,
+    "memory_free_mib_approx": 1632,
+    "utilization_percent": 100,
+    "note": "external training load was present; this run is not a performance benchmark"
+  },
+  "delay_screen_summary": {
+    "D1_C1_C2": {
+      "n": 56,
+      "median_ns": 0.39688080092221006,
+      "p10_ns": -0.5194866100509756,
+      "p90_ns": 1.8162029243249886,
+      "median_r2": 0.05225400154993809,
+      "r2_below_0_5": 56
+    },
+    "D2_C1_C2": {
+      "n": 56,
+      "median_ns": 0.3878098098095163,
+      "p10_ns": -0.5282743241215166,
+      "p90_ns": 1.8961050444669982,
+      "median_r2": 0.039543700882563204,
+      "r2_below_0_5": 56
+    },
+    "D3_C1_C2": {
+      "n": 56,
+      "median_ns": 0.39287215006685766,
+      "p10_ns": -0.4790061422612434,
+      "p90_ns": 1.7469075598287722,
+      "median_r2": 0.040129688220572224,
+      "r2_below_0_5": 56
+    },
+    "D3_C1_C4": {
+      "n": 56,
+      "median_ns": 0.14145596238628078,
+      "p10_ns": -1.5684611697190876,
+      "p90_ns": 2.256745333199271,
+      "median_r2": 0.04775996310603847,
+      "r2_below_0_5": 56
+    },
+    "xcorr_C1_C2_median_effective_delay_ns": 0.5208333333333334,
+    "RMS_C2_over_C1_median": 1.3408923033248046,
+    "RMS_C4_over_C1_median": 0.8243219694219612,
+    "sampled_C3_nonzero_int16_values": 0
+  },
+  "interpretation": {
+    "delay_accuracy_verified": false,
+    "estimator_ranking_supported": false,
+    "m1_physics_matched_evaluated_on_real_data": false,
+    "stage_status": {
+      "implemented": true,
+      "executed": true,
+      "evaluable": true,
+      "evaluable_scope": "descriptive_screen_only",
+      "performance_verified": false
+    }
+  },
+  "path_redaction": {
+    "public_evidence_replaces_machine_specific_absolute_paths": true,
+    "placeholders": [
+      "LOCAL_RAW_ROOT",
+      "LOCAL_TEMP_ROOT",
+      "LOCAL_7KG_SOURCE"
+    ],
+    "original_runtime_run_manifest_sha256_before_redaction": "b6e241666275c6057de207bee4ef0bf88fac30588b5cd7cb7b11467cce9ecfee",
+    "original_runtime_config_dump_sha256_before_redaction": "f47de36a9558d099d75b9eb2ff91c22317b9cb313eb24c80c6ab3b3dd7862bde",
+    "original_calibration_diagnostic_sha256": "c874c793059f044ae5dcda9eccaef15b166fa46855fc1cb43f0362a1ecd78d24",
+    "public_text_normalization": "CSV line endings normalized from CRLF to LF; trailing whitespace removed from derived report, runtime XML and config dump text; data values unchanged."
+  },
+  "artifacts": {
+    "report": "docs/research/phase_r/R23/R23_REAL_DATA_CHANNEL_CALIBRATION_REPORT.md",
+    "review_request": "docs/research/phase_r/R23/CHATGPT_REVIEW_REQUEST.md",
+    "temporary_cleanup_ledger": "docs/research/phase_r/R23/R23_TEMP_CLEANUP_LEDGER.json",
+    "raw_screen_evidence": "docs/research/phase_r/R23/evidence/raw_screen/",
+    "production_evidence": "docs/research/phase_r/R23/evidence/production_single_wave/",
+    "analyzer_script": "scripts/phase_r/analyze_miyun_raw_channel_delay.py",
+    "summarizer_script": "scripts/phase_r/summarize_miyun_raw_channel_delay.py",
+    "analyzer_sha256_executed_version": "e5304e80093fd5402186b63ab21c9c2012c2f1676d7a7ef1c1a60eef374b09d3",
+    "analyzer_sha256_published_version": "0ebdde1e62173f587bf61546409283b3171c2de1e03789c64837acb9db2c7ca7",
+    "summarizer_sha256": "d07c3226028f087584d2cb4a2e435907fe5340e0807c5cb9d7b0650ad2cd4378",
+    "summary_csv_sha256": "32314e9761a59fd906f0149f7eb30264d50765eb1c79ba659b704d3f8c460553",
+    "summary_json_sha256": "7ae96f674e30e46678f92ed9ffc0cb401569f8026e56bb5d5c94246a4855ed89"
+  }
+}
