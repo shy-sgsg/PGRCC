@@ -212,3 +212,7 @@ R13/R14 的正常速度 pilot 已完成；经验 Pfa 与未解模糊径向速度
 ## R21 固定通道时延因果 pilot（2026-10-27）
 
 按 [R21 导航](R21/README.md) 阅读 canonical `00`–`12` 报告、17 张 CSV、两个 manifest 和 6 张 SVG。真实 Native CUDA 原始文本审计包为 [R21 ZIP](R21/evidence/cuda_pilot/r21_cuda_text_audit_evidence_20261027.zip)；必要原始闭合输入和代表性 ON 复数数组留在本机，哈希记录见 [保留输入清单](R21/evidence/inputs/r21_retained_binary_manifest.json)，清理见 [cleanup ledger](R21/evidence/cleanup_ledger.md)。最终独立审查提示词在 [R21/12](R21/12_ChatGPT_review_request.md)，绑定固定内容 commit 并要求先读该 commit 的研究总纲。
+
+## R24 密云真实数据通道时延与幅度补偿（2026-12-07）
+
+按 [R24 导航](R24/README.md) 阅读 7kg Native CUDA 处理链审计、实验 manifest、216-case 结果报告和固定 commit 的 ChatGPT 审查提示词。[审查包](R24/R24_CHATGPT_REVIEW_PACKAGE_20261207.zip)保留逐条件 runtime XML、日志、配置/阶段记录、CSI/ROI、源文件快照、分析 CSV 和图；不含原始 IQ 与全矩阵 RD maps。结果是共同参考功率的实测描述，不是目标 Pd/Pfa、CCR 或硬件时延准确度验证。

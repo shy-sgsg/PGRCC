@@ -1,0 +1,26 @@
+{
+  "schema": "pgrcc.r24.matrix-equivalence.v1",
+  "old_matrix": "evaluation02",
+  "new_matrix": "evaluation03_regional",
+  "old_design_version": "R24-A2-disjoint-range-v2",
+  "new_design_version": "R24-A2-disjoint-range-v2",
+  "cases_compared": 216,
+  "max_abs_common_channel1_reference_CA_delta_dB": 0.0,
+  "input_hash_mismatches": 0,
+  "common_mask_hash_mismatches": 0,
+  "runtime_roi_geometry_mismatches": 0,
+  "checks": {
+    "design_version": true,
+    "status": true,
+    "binary_sha256": true,
+    "base_xml_sha256": true,
+    "source_identity": true,
+    "case_completeness": true,
+    "input_sha256": true,
+    "common_mask_sha256": true,
+    "runtime_roi_geometry": true,
+    "common_reference_CA": true
+  },
+  "result": "EQUIVALENT_FOR_RETAINED_CHANNEL1_REFERENCE_CA_AND_INPUT/MASK/GEOMETRY",
+  "scope_note": "This establishes that adding online regional summaries did not change the previously computed common-reference CA, paired input identity, mask identity, runtime ROI geometry, binary, or base XML. It does not replace raw-IQ replay."
+}
