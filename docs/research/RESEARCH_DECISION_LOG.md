@@ -461,3 +461,12 @@
 - **Production诊断：** `ctdr_static_residual` 输出相对相位−2.781 rad、`|C1/C2|=0.701`、coherence 0.962、RMSE 0.281 rad；`reference_valid=false`、`applied=false`，没有估计通道时延，也未应用校正。单波位CSI功率下降只作杂波/噪声处理诊断，无目标真值，不解释为任务收益。
 - **评价边界：** 7kg目录无Git身份，runtime报告`git_commit=unknown`；二进制与源码哈希已记录，但编译对应关系`NOT_VERIFIED`。`PERFORMANCE_VERIFIED=false`。
 - **方向建议：** 当前不判定D1/D2/D3/M1优劣，不启动AI。下一步优先确认实际通道映射和几何，建立独立宽带参考（内部耦合/已知注入信号或测量过的校准目标），再对频响/群时延作留出验证。详见[R23实测简报](phase_r/R23/R23_REAL_DATA_CHANNEL_CALIBRATION_REPORT.md)、[执行manifest](phase_r/R23/R23_EXECUTION_MANIFEST.json)及[ChatGPT审查请求](phase_r/R23/CHATGPT_REVIEW_REQUEST.md)。
+
+## 2026-12-07｜R23 全分片描述性扫描扩展
+
+- **研究总纲身份：** blob `e637e3769bde7814298ff012d0f42301884e2985`，正文未修改。
+- **执行范围：** 对四组密云记录全部125个`.dat`分片顺序读取、协议校验并逐文件计算SHA-256，共66,412,609,536 bytes、505,698个完整PRT；扫描耗时4,060.1秒，无PRT计数跳变。原始IQ未复制到仓库或审查包。扫描器执行时PGRCC HEAD及分析源码身份记录于R23全扫描manifest。
+- **选定分析样本：** 仅对预定周期索引中实际存在的完整波位位置2–15计算时延/幅度，得238个`capture × complete wave block`观测；四组为56、56、70、56。组内周期和波位相关，不作为独立seed或确认性重复。
+- **描述结果：** C1/C2 D1/D2/D3有效时延中位数分别0.387、0.398、0.396 ns，D3 P10–P90为−0.959至1.577 ns，中位`R²=0.085`，228/238个拟合`R²<0.5`；16×互相关中位数0.521 ns。全量RMS(C2)/RMS(C1)中位数1.334，RMS(C4)/RMS(C1)为0.825，所选块C3均为零。这些均为同一现场回波的描述统计，不构成真实硬件时延准确度或估计器排名。
+- **裁决：** 全量扫描将数据完整性审计从4个首分片扩展到全部125个分片，并扩大场景描述样本；没有新增独立时延真值或留出复频响，因此阶段仍为`DESCRIPTIVE_EVIDENCE_EXPANDED / PERFORMANCE_NOT_VERIFIED`。不得将通道差异的存在等同于已识别的硬件时延。
+- **后续：** 先闭合实际通道映射/基线，并建立可追溯独立宽带参考；在事先划分的留出数据上评价误差后，再讨论估计器比较。当前不修改生产算法、不开展新CUDA矩阵、不启动AI。详见[R23全报告](phase_r/R23/R23_FULL_STUDY_REPORT.md)、[简报](phase_r/R23/R23_REAL_DATA_CHANNEL_CALIBRATION_REPORT.md)和[`full_capture_scan`机器证据](phase_r/R23/evidence/raw_screen/full_capture_scan/)。

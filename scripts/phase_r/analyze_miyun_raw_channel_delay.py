@@ -17,6 +17,7 @@ import math
 import re
 import struct
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Iterable, Iterator
@@ -103,7 +104,7 @@ def iter_packet_frames(
         if not allow_trailing_partial:
             raise ValueError(f"capture ends with {len(carry)} non-packet bytes")
         if file_records:
-            file_records[-1]["trailing_partial_bytes_at_sample_boundary"] = len(carry)
+            file_records[-1]["trailing_partial_bytes"] = len(carry)
 
 
 def complex_channel(packet_matrix: np.ndarray, channel_zero_based: int) -> np.ndarray:
@@ -222,12 +223,58 @@ def _phase_slope_self_test() -> dict[str, object]:
         carry = bytearray(combined[complete:])
     if carry or decoded != [1, 2, 3] or len(joined) != 3 * frame_bytes:
         raise AssertionError("packet-shard carry check failed")
+
+    # A complete capture can still end with bytes from an incomplete final
+    # PRT. Full-stream scanning must report that tail instead of rejecting the
+    # entire capture; a first-shard screen must be labelled partial.
+    global PRTS_PER_BEAM, SELECTED_WAVES, WINDOW_WAVES
+    saved = (PRTS_PER_BEAM, SELECTED_WAVES, WINDOW_WAVES)
+    try:
+        PRTS_PER_BEAM = 1
+        SELECTED_WAVES = ()
+        WINDOW_WAVES = ()
+
+        def small_frame(counter: int) -> bytes:
+            p = bytearray(PACKET_BYTES)
+            p[:8] = b"\x5a" * 8
+            p[9:13] = PACKET_BYTES.to_bytes(4, "little")
+            p[14:16] = (1).to_bytes(2, "big")
+            p[20:24] = counter.to_bytes(4, "big")
+            p[248:256] = b"\x5b" * 8
+            return bytes(p)
+
+        with tempfile.TemporaryDirectory(prefix="r23_stream_selftest_") as tmp:
+            root = Path(tmp) / "raw"
+            root.mkdir()
+            capture_names = (
+                "245kmMMTI20261120222139",
+                "245kmMMTI20261120222543",
+                "245kmMMTI20261120222938",
+                "245kmMMTI20261120223329",
+            )
+            for capture in capture_names:
+                (root / f"{capture}_1.dat").write_bytes(small_frame(1))
+                (root / f"{capture}_2.dat").write_bytes(small_frame(2) + b"tail!")
+
+            full = run_analysis(root, Path(tmp) / "full", (0,), 0)
+            if full["analysis_status"] != "full_capture_stream_scan":
+                raise AssertionError("full capture scan was not labelled full")
+            if any(value["trailing_partial_bytes"] != 5
+                   for value in full["capture_counts"].values()):
+                raise AssertionError("final partial PRT bytes were not recorded")
+
+            partial = run_analysis(root, Path(tmp) / "partial", (0,), 1)
+            if partial["analysis_status"] != "partial_capture_stream_screen":
+                raise AssertionError("first-shard screen was not labelled partial")
+    finally:
+        PRTS_PER_BEAM, SELECTED_WAVES, WINDOW_WAVES = saved
     return {
         "status": "passed",
         "expected_delay_ns": expected_ns,
         "d1_d2_d3": estimates,
         "time_domain_cross_correlation_ns": xcorr_ns,
         "packet_split_join": "passed across non-PRT-aligned chunk boundaries",
+        "full_capture_tail_and_scope": "passed",
     }
 
 
@@ -349,6 +396,7 @@ def run_analysis(
                      "source_file_count": len(all_paths),
                      "scanned_file_count": len(paths)}
             counts[capture] = count
+            input_record_start = len(input_records)
             current_wave: int | None = None
             current_cycle = 0
             last_counter: int | None = None
@@ -389,7 +437,7 @@ def run_analysis(
 
             for packet, _filename in iter_packet_frames(
                     paths, input_records,
-                    allow_trailing_partial=(len(paths) < len(all_paths))):
+                    allow_trailing_partial=True):
                 wave = packet_wave(packet)
                 counter = packet_counter(packet)
                 if last_counter is not None and counter != ((last_counter + 1) & 0xFFFFFFFF):
@@ -416,6 +464,10 @@ def run_analysis(
                     block.extend(packet)
                 current_block_count += 1
             finish_block()
+            count["trailing_partial_bytes"] = sum(
+                int(record.get("trailing_partial_bytes", 0))
+                for record in input_records[input_record_start:]
+            )
             counts[capture]["scan_cycles_observed"] = current_cycle + 1
             count["source_bytes"] = sum(path.stat().st_size for path in all_paths)
             count["scanned_bytes"] = sum(path.stat().st_size for path in paths)
@@ -430,6 +482,16 @@ def run_analysis(
             )
 
     elapsed = time.monotonic() - started
+    all_capture_shards_scanned = all(
+        value["scanned_file_count"] == value["source_file_count"]
+        for value in counts.values()
+    )
+    sample_scope = (
+        "all numbered capture shards read, protocol-validated, and SHA-256 hashed; "
+        "signal estimates computed only for configured cycles and wave positions"
+        if all_capture_shards_scanned else
+        "selected leading shards read and hashed; remaining shards inventoried only"
+    )
     summary = {
         "analysis": "real-data screening, effective channel delay and amplitude ratios",
         "raw_root_local_only": "omitted from public manifest; identify sampled inputs by filename, size, and SHA-256",
@@ -450,7 +512,7 @@ def run_analysis(
             "selected_cycle_basis": "small stratified diagnostic sample; cycle indices are zero-based within each capture",
             "window_wave_positions": list(WINDOW_WAVES),
             "max_shards_per_capture": max_shards_per_capture,
-            "sample_scope": "selected first shard(s) per capture only; unscanned shards are inventoried but not hashed",
+            "sample_scope": sample_scope,
             "selected_wave_basis": "interior wave positions 2..15; endpoints 1 and 16 excluded",
             "selected_blocks_per_wave": PRTS_PER_BEAM,
             "frequency_support_percentile": 80.0,
@@ -463,7 +525,8 @@ def run_analysis(
         "scanned_input_files_with_sha256": input_records,
         "outputs": {"blocks_csv": block_path.name, "top_windows_csv": window_path.name},
         "elapsed_seconds": elapsed,
-        "analysis_status": "partial_capture_screen_complete",
+        "analysis_status": ("full_capture_stream_scan" if all_capture_shards_scanned
+                             else "partial_capture_stream_screen"),
         "interpretation_limit": (
             "No independent hardware delay truth or verified static-reflector labels; "
             "D1/D2/D3 and cross-correlation outputs are effective scene-weighted observables."

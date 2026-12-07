@@ -80,26 +80,39 @@ def summarize_rows(rows: list[dict[str, str]], prefix: str = "") -> dict[str, An
     return result
 
 
-def summarize(blocks: list[dict[str, str]], windows: list[dict[str, str]]) -> dict[str, Any]:
+def summarize(
+    blocks: list[dict[str, str]], windows: list[dict[str, str]],
+    scan_manifest: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     by_capture: dict[str, list[dict[str, str]]] = defaultdict(list)
+    by_capture_cycle: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in blocks:
         by_capture[row["capture"]].append(row)
+        key = f"{row['capture']}/cycle_{int(row['cycle_index']):03d}"
+        by_capture_cycle[key].append(row)
 
     return {
         "status": "descriptive_screen_only",
         "observation_unit": "capture × complete wave block; repeated wave positions within a capture are correlated",
+        "analysis_status": (scan_manifest or {}).get("analysis_status", "not_supplied"),
+        "sample_scope": (scan_manifest or {}).get("configuration", {}).get(
+            "sample_scope", "see analysis manifest; only configured cycles/waves contribute estimates"
+        ),
         "blocks": len(blocks),
         "window_rows": len(windows),
         "overall": summarize_rows(blocks),
         "by_capture": {key: summarize_rows(value) for key, value in sorted(by_capture.items())},
+        "by_capture_cycle": {
+            key: summarize_rows(value) for key, value in sorted(by_capture_cycle.items())
+        },
         "top_power_windows_wave8_only": {
             "overall": summarize_rows(windows),
         },
         "limits": [
-            "only the sampled first shard of each recording is included",
+            "estimates use only configured cycle indices and wave positions, even when the stream scan covers every shard",
             "no hardware delay truth or independently labelled calibrator is available",
             "D1/D2/D3 and cross-correlation are scene-weighted diagnostics, not validated delay accuracy",
-            "do not treat wave blocks as independent seeds or inferential replicates",
+            "do not treat wave blocks or cycles within the same capture as independent seeds or inferential replicates",
         ],
     }
 
@@ -108,9 +121,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--blocks-csv", required=True, type=Path)
     parser.add_argument("--windows-csv", required=True, type=Path)
+    parser.add_argument("--manifest", type=Path,
+                        help="optional analysis manifest emitted by the raw scanner")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    result = summarize(read_csv(args.blocks_csv), read_csv(args.windows_csv))
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8")) if args.manifest else None
+    result = summarize(read_csv(args.blocks_csv), read_csv(args.windows_csv), manifest)
     rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.out:
         args.out.write_text(rendered, encoding="utf-8")
