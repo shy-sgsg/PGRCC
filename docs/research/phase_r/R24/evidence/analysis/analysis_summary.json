@@ -1,0 +1,145 @@
+{
+  "schema": "pgrcc.r24.analysis.v1",
+  "design_version": "R24-A2-disjoint-range-v2",
+  "evaluation_matrix_status": "COMPLETED",
+  "evaluation_blocks": 18,
+  "evaluation_cases": 216,
+  "completed_cases": 216,
+  "candidate_detection_rows": 534,
+  "candidate_rows_with_truth_fields": 0,
+  "candidate_interpretation": "unconfirmed candidate detections; no false-alarm rate is inferred",
+  "noise_estimation_status": "NOT_EVALUABLE",
+  "noise_estimation_reason": "No independently verified noise-only cells or receiver noise calibration were provided; local background rings are descriptive proxies only.",
+  "CCR_status": "NOT_EVALUABLE",
+  "CCR_reason": "Noise-subtracted numerator and denominator cannot be established from the saved real-data product without a validated noise estimate.",
+  "common_CA_population": "Per-block Native CUDA runtime CSI clutter-band ROI, held identical across its 12 paired conditions; rows 122-134, range bins 0-1023: 15 blocks; rows 123-133, range bins 0-1023: 3 blocks",
+  "regional_metric_populations": [
+    "full_valid_rd_mixed_production_input",
+    "csi_clutter_band",
+    "outside_csi_band_channel2_path",
+    "csi_band_common_channel1_top_10pct",
+    "csi_band_common_channel1_top_1pct",
+    "csi_band_common_channel1_top_0p1pct"
+  ],
+  "regional_power_metrics_csv": "regional_power_metrics.csv",
+  "residual_ratio_ccdf_csv": "residual_ratio_ccdf.csv",
+  "residual_ratio_ccdf_method": "Pooled across blocks using 0.5 dB histograms emitted from Native CUDA maps; cell counts are descriptive and spatially correlated, not independent trials.",
+  "valid_cell_count_range": [
+    11264,
+    13312
+  ],
+  "runtime_roi_geometry_by_block": [
+    {
+      "rows_start": 122,
+      "rows_end_inclusive": 134,
+      "range_start": 0,
+      "range_end_inclusive": 1023,
+      "block_count": 15,
+      "cells_per_condition": 13312
+    },
+    {
+      "rows_start": 123,
+      "rows_end_inclusive": 133,
+      "range_start": 0,
+      "range_end_inclusive": 1023,
+      "block_count": 3,
+      "cells_per_condition": 11264
+    }
+  ],
+  "sample_unit": "18 paired wave/cycle blocks from 3 captures; not 18 independent seeds",
+  "representative_block": {
+    "block_id": "245kmMMTI20261120222543_c05_w08",
+    "peak_row": 128,
+    "peak_col": 158,
+    "peak_range_m": 767.3633422851562,
+    "peak_doppler_hz": 219.2296142578125,
+    "peak_channel1_power": 280054684712960.0,
+    "clutter_band_row_start": 122,
+    "clutter_band_row_end_inclusive": 134,
+    "range_col_start": 0,
+    "range_col_end_inclusive": 1023,
+    "calibration_window_samples": [
+      2114,
+      2242
+    ],
+    "evaluation_peak_range_bin_outside_a2_window": true,
+    "target_patch_definition": "fixed 5x5 cells centered on A0D0 common channel1-power peak, clipped to valid clutter-band ROI",
+    "background_ring_definition": "same ROI, +/-16 Doppler rows and +/-20 range bins, excluding +/-4-bin guard box",
+    "background_is_noise_measurement": false,
+    "noise_and_CCR_status": "NOT_EVALUABLE: no independently validated noise-only region/calibration",
+    "roi_manifest": {
+      "run_id": "20261207_203709_583936",
+      "rows": "256",
+      "cols": "1024",
+      "rg_st": "0",
+      "rg_ed": "1023",
+      "common_valid_row_count": "240",
+      "debug_roi_az_st": "122",
+      "debug_roi_az_ed": "134",
+      "debug_roi_rg_st": "0",
+      "debug_roi_rg_ed": "1023",
+      "before_definition": "amplitude_equalized_single_channel_power_min_abs2_after_alignment_fft_dbs_range_phase_correction"
+    }
+  },
+  "a2_development_estimator_summary": {
+    "rms_ratio": {
+      "n": 56,
+      "mean": 0.7469273945233468,
+      "sd": 0.015757514294077655,
+      "cv_percent": 2.1096447137453493,
+      "min": 0.7208479444432956,
+      "max": 0.7871322143547048
+    },
+    "robust_median_ratio": {
+      "n": 56,
+      "mean": 0.7496730293167945,
+      "sd": 0.018269263279909603,
+      "cv_percent": 2.4369641917835936,
+      "min": 0.718885847381979,
+      "max": 0.7998293139382417
+    },
+    "least_squares_envelope_ratio": {
+      "n": 56,
+      "mean": 0.7462711644019497,
+      "sd": 0.015705981062474967,
+      "cv_percent": 2.1045943903060356,
+      "min": 0.7202029860077354,
+      "max": 0.7862982113553845
+    }
+  },
+  "a3_decomposition_identity_max_abs_error_dB": 3.552713678800501e-15,
+  "evaluation_matrix_sha256": "27535d026aa49b8e8c9214f2afcc16a366c9c51c38427fee5e9f491f0f001cb0",
+  "development_csv_sha256": "c7a1a5d6a3f20ef6895e95280c04469d5dc96543411c5c08da34c7aba3f16b10",
+  "representative_matrix_sha256": "8c14dbc255a0cc1e3c9a933c8b881e74cc5e096576b2ecf6ed029af02488d56f",
+  "analysis_script_sha256": "3333b74151b50f5cec0900ea56df6990809ff4f7637d88b5f4b870e5bb9069c4",
+  "representative_maps_sha256": "747eca7ef0f3dade21c6292db02fb438a3e4ca155f41c317a294183930ac7e63",
+  "noise_and_CCR_notes": "The local-background ring around the bright peak is not called receiver noise. CCR remains NOT_EVALUABLE.",
+  "tap_roi_warning": "Native tap top-quantile rows select cells using method-specific before_power. They are retained as supplementary diagnostics and are not used for cross-method ranking.",
+  "outputs": [
+    "a2_development_estimates.csv",
+    "analysis_summary.json",
+    "block_parameters.csv",
+    "case_metrics.csv",
+    "detection_candidates.csv",
+    "matrix_equivalence_v2_v3.json",
+    "method_summary.csv",
+    "native_roi_metrics.csv",
+    "paired_effect_summary.csv",
+    "paired_effects_by_block.csv",
+    "regional_power_metrics.csv",
+    "representative_maps.npz",
+    "representative_scatterer_metrics.csv",
+    "residual_ratio_ccdf.csv"
+  ],
+  "figures": [
+    "01_processing_flow.png",
+    "02_representative_rd_suppression.png",
+    "03_fixed_strong_scatter_patch.png",
+    "04_strong_scatter_slices.png",
+    "05_common_reference_ca_heatmap.png",
+    "06_block_ca_distributions.png",
+    "07_residual_power_ccdf.png",
+    "08_candidate_locations.png",
+    "09_candidate_counts.png"
+  ]
+}

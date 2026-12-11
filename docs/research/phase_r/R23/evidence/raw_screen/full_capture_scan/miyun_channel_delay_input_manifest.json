@@ -1,0 +1,1502 @@
+{
+  "analysis": "real-data screening, effective channel delay and amplitude ratios",
+  "raw_root_local_only": "omitted from public manifest; identify sampled inputs by filename, size, and SHA-256",
+  "raw_data_copied": false,
+  "capture_count": 4,
+  "source_file_count": 125,
+  "scanned_file_count": 125,
+  "source_bytes": 66412609536,
+  "scanned_bytes": 66412609536,
+  "valid_packet_count": 505698,
+  "packet_bytes": 131328,
+  "protocol": {
+    "header_bytes": 256,
+    "iq_format": "little-endian int16 I/Q",
+    "pulse_len": 8192,
+    "interleaved_channels": 4
+  },
+  "analysis_config_assumptions": {
+    "sample_rate_hz_from_replay_xml": 120000000.0,
+    "selected_wave_positions": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "selected_cycle_indices": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "selected_cycle_basis": "small stratified diagnostic sample; cycle indices are zero-based within each capture",
+    "window_wave_positions": [
+      8
+    ],
+    "max_shards_per_capture": 0,
+    "sample_scope": "all numbered capture shards read, protocol-validated, and SHA-256 hashed; signal estimates computed only for configured cycles and wave positions",
+    "selected_wave_basis": "interior wave positions 2..15; endpoints 1 and 16 excluded",
+    "selected_blocks_per_wave": 256,
+    "frequency_support_percentile": 80.0,
+    "window_len_samples": 128,
+    "windows_per_selected_block": 3,
+    "delay_sign": "positive means channel 2 is delayed relative to channel 1"
+  },
+  "capture_counts": {
+    "245kmMMTI20261120222139": {
+      "valid_packets": 120724,
+      "complete_wave_blocks": 471,
+      "partial_wave_blocks": 1,
+      "selected_complete_blocks": 56,
+      "prt_counter_discontinuities": 0,
+      "source_file_count": 30,
+      "scanned_file_count": 30,
+      "trailing_partial_bytes": 27648,
+      "scan_cycles_observed": 19,
+      "source_bytes": 15854469120,
+      "scanned_bytes": 15854469120
+    },
+    "245kmMMTI20261120222543": {
+      "valid_packets": 122512,
+      "complete_wave_blocks": 478,
+      "partial_wave_blocks": 2,
+      "selected_complete_blocks": 56,
+      "prt_counter_discontinuities": 0,
+      "source_file_count": 30,
+      "scanned_file_count": 30,
+      "trailing_partial_bytes": 94208,
+      "scan_cycles_observed": 19,
+      "source_bytes": 16089350144,
+      "scanned_bytes": 16089350144
+    },
+    "245kmMMTI20261120222938": {
+      "valid_packets": 137938,
+      "complete_wave_blocks": 538,
+      "partial_wave_blocks": 2,
+      "selected_complete_blocks": 70,
+      "prt_counter_discontinuities": 0,
+      "source_file_count": 34,
+      "scanned_file_count": 34,
+      "trailing_partial_bytes": 77312,
+      "scan_cycles_observed": 21,
+      "source_bytes": 18115198976,
+      "scanned_bytes": 18115198976
+    },
+    "245kmMMTI20261120223329": {
+      "valid_packets": 124524,
+      "complete_wave_blocks": 485,
+      "partial_wave_blocks": 2,
+      "selected_complete_blocks": 56,
+      "prt_counter_discontinuities": 0,
+      "source_file_count": 31,
+      "scanned_file_count": 31,
+      "trailing_partial_bytes": 103424,
+      "scan_cycles_observed": 19,
+      "source_bytes": 16353591296,
+      "scanned_bytes": 16353591296
+    }
+  },
+  "capture_file_inventory": [
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_1.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_2.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_3.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_4.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_5.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_6.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_7.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_8.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_9.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_10.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_11.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_12.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_13.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_14.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_15.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_16.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_17.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_18.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_19.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_20.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_21.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_22.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_23.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_24.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_25.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_26.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_27.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_28.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_29.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222139",
+      "name": "245kmMMTI20261120222139_30.dat",
+      "bytes": 285212672,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_1.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_2.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_3.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_4.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_5.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_6.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_7.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_8.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_9.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_10.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_11.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_12.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_13.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_14.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_15.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_16.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_17.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_18.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_19.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_20.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_21.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_22.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_23.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_24.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_25.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_26.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_27.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_28.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_29.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222543",
+      "name": "245kmMMTI20261120222543_30.dat",
+      "bytes": 520093696,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_1.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_2.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_3.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_4.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_5.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_6.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_7.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_8.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_9.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_10.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_11.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_12.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_13.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_14.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_15.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_16.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_17.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_18.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_19.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_20.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_21.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_22.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_23.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_24.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_25.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_26.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_27.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_28.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_29.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_30.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_31.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_32.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_33.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120222938",
+      "name": "245kmMMTI20261120222938_34.dat",
+      "bytes": 398458880,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_1.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_2.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_3.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_4.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_5.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_6.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_7.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_8.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_9.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_10.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_11.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_12.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_13.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_14.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_15.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_16.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_17.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_18.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_19.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_20.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_21.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_22.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_23.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_24.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_25.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_26.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_27.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_28.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_29.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_30.dat",
+      "bytes": 536870912,
+      "scanned": true
+    },
+    {
+      "capture": "245kmMMTI20261120223329",
+      "name": "245kmMMTI20261120223329_31.dat",
+      "bytes": 247463936,
+      "scanned": true
+    }
+  ],
+  "scanned_input_files_with_sha256": [
+    {
+      "name": "245kmMMTI20261120222139_1.dat",
+      "bytes": 536870912,
+      "sha256": "b9ae4f784d92c9c2211c15385b401bdba7cd9b513216cf8f2f3d0e0f2d70c0be"
+    },
+    {
+      "name": "245kmMMTI20261120222139_2.dat",
+      "bytes": 536870912,
+      "sha256": "e12cf941f340e248208e8ea8bdc8fbbb444a2f627aad1eebe551e61c4e6d5320"
+    },
+    {
+      "name": "245kmMMTI20261120222139_3.dat",
+      "bytes": 536870912,
+      "sha256": "189201af46d37a3ebc55ea79b1e0a6c82a11b1f6841dfc71eb8795259eb646f3"
+    },
+    {
+      "name": "245kmMMTI20261120222139_4.dat",
+      "bytes": 536870912,
+      "sha256": "deae5362f635833c69c27f72bbb7146cd028f9e71c9496fe4cb8aa555786e93a"
+    },
+    {
+      "name": "245kmMMTI20261120222139_5.dat",
+      "bytes": 536870912,
+      "sha256": "b7ca9340dc2b0e9c917adee9a93d670d3463f6a233c8df09b4f1f04f82716855"
+    },
+    {
+      "name": "245kmMMTI20261120222139_6.dat",
+      "bytes": 536870912,
+      "sha256": "59f956a3aed2efcb321333bca52ff8ac2374ee5115644c0e61b76c566381a1a5"
+    },
+    {
+      "name": "245kmMMTI20261120222139_7.dat",
+      "bytes": 536870912,
+      "sha256": "ee7756a5a63499dabcc7cd1aa78b729687d42f30413754c3ace6c9fd2da04324"
+    },
+    {
+      "name": "245kmMMTI20261120222139_8.dat",
+      "bytes": 536870912,
+      "sha256": "4d8328560c062f8912898961ee3dfffb7badab53f09978bef863cdf95ca185e1"
+    },
+    {
+      "name": "245kmMMTI20261120222139_9.dat",
+      "bytes": 536870912,
+      "sha256": "eb777669ab6461da5945734a2d8fcffc3eb7df929f5cd0c0d395d0716c8aa2ac"
+    },
+    {
+      "name": "245kmMMTI20261120222139_10.dat",
+      "bytes": 536870912,
+      "sha256": "5281fc54eb7fb33b21efaa029cceefa6df17ee68c44cc4fb03eb5c3086ca6150"
+    },
+    {
+      "name": "245kmMMTI20261120222139_11.dat",
+      "bytes": 536870912,
+      "sha256": "8316220970ab6aa7482b81941293b54a1c10c7abaa5a0b02d93f8d76fbe1e8aa"
+    },
+    {
+      "name": "245kmMMTI20261120222139_12.dat",
+      "bytes": 536870912,
+      "sha256": "e1990ea2baf30b2d9e2b66dc537b0bf2c988d416ea421a135ace857f328cb3b0"
+    },
+    {
+      "name": "245kmMMTI20261120222139_13.dat",
+      "bytes": 536870912,
+      "sha256": "2c4e653abd05dbac0e69760cc21d8d6927ae1e2e69202a082ca7602aff64c7bd"
+    },
+    {
+      "name": "245kmMMTI20261120222139_14.dat",
+      "bytes": 536870912,
+      "sha256": "028d33fd750686495073cef1935bc85106073916fd5f4eb2193a2508b0e6b4ff"
+    },
+    {
+      "name": "245kmMMTI20261120222139_15.dat",
+      "bytes": 536870912,
+      "sha256": "52ded2d65e3740e0ba350f79d5895df5b6895ee32435054423e768912917f27d"
+    },
+    {
+      "name": "245kmMMTI20261120222139_16.dat",
+      "bytes": 536870912,
+      "sha256": "769eae5371cb261b3352987dc836ed2209b3210dfc3c29272a96bb83924d459e"
+    },
+    {
+      "name": "245kmMMTI20261120222139_17.dat",
+      "bytes": 536870912,
+      "sha256": "effd19e37ee35b59274cea65b3e379d8c526a869af378dc5cbff5d8ea5518f40"
+    },
+    {
+      "name": "245kmMMTI20261120222139_18.dat",
+      "bytes": 536870912,
+      "sha256": "60b91aad21bc0228f0fd6b1ace0a9ac3ad67ef9a7879d8ca04f2c777c8ea929b"
+    },
+    {
+      "name": "245kmMMTI20261120222139_19.dat",
+      "bytes": 536870912,
+      "sha256": "9e876c76f561a2e0525f63edfa02be9eb5cf1909e2e3e1431533f6e0901a5a16"
+    },
+    {
+      "name": "245kmMMTI20261120222139_20.dat",
+      "bytes": 536870912,
+      "sha256": "af2673a50365a13d4ec2a99106664ed7354c62bfb74e5ebdf07755cd6142eec7"
+    },
+    {
+      "name": "245kmMMTI20261120222139_21.dat",
+      "bytes": 536870912,
+      "sha256": "c25a4536b57878e0cbebb921710cbc756b3b30e1db8e7d48b1738feb13c49bcc"
+    },
+    {
+      "name": "245kmMMTI20261120222139_22.dat",
+      "bytes": 536870912,
+      "sha256": "e350f1bd0be12af8b1330374ec565109dfb6a20d50b02dbc7bb1d8877b982eee"
+    },
+    {
+      "name": "245kmMMTI20261120222139_23.dat",
+      "bytes": 536870912,
+      "sha256": "fb525571597090d0f3305c908452bed31875d441d4fa88952deb8d2a7cfe5cb1"
+    },
+    {
+      "name": "245kmMMTI20261120222139_24.dat",
+      "bytes": 536870912,
+      "sha256": "15a07ff3bfb346996b5b4fcad41e3782ab4f1127a82a0fa374418bd072c9b276"
+    },
+    {
+      "name": "245kmMMTI20261120222139_25.dat",
+      "bytes": 536870912,
+      "sha256": "6774a348de6c0bad10ba23c6c4dc180863514cea9b1d70eadd159b0a50b4a3cc"
+    },
+    {
+      "name": "245kmMMTI20261120222139_26.dat",
+      "bytes": 536870912,
+      "sha256": "a2c1eea80f504fcfd0c2ce9af139cfe3ae48978dc1c5dece0632eff8fc4d568b"
+    },
+    {
+      "name": "245kmMMTI20261120222139_27.dat",
+      "bytes": 536870912,
+      "sha256": "a5a2d34c7b1d4521fe6122a117e0e4747b5313ce93ce1e7f10833fdef0a034f2"
+    },
+    {
+      "name": "245kmMMTI20261120222139_28.dat",
+      "bytes": 536870912,
+      "sha256": "1d8d4e7e14b77b84af33d3a136042fb985d48264cae31280f399518ba7bad27d"
+    },
+    {
+      "name": "245kmMMTI20261120222139_29.dat",
+      "bytes": 536870912,
+      "sha256": "7597e0f9e913c949f58cbb38ef4ffce4cbea6cbda69b5f3408d69951883fdbd8"
+    },
+    {
+      "name": "245kmMMTI20261120222139_30.dat",
+      "bytes": 285212672,
+      "sha256": "4838e18bc1e20c651825d84ec05d5272898a061cf39829e64c4f00c40dac5561",
+      "trailing_partial_bytes": 27648
+    },
+    {
+      "name": "245kmMMTI20261120222543_1.dat",
+      "bytes": 536870912,
+      "sha256": "255d073ffbab38d462e88029d4191a4600c0fb8ee10f094f37b45d4ab3a43881"
+    },
+    {
+      "name": "245kmMMTI20261120222543_2.dat",
+      "bytes": 536870912,
+      "sha256": "e3d53b719ecdbfcbab865af3894cad71fbd79f56fffd837b56e616eb3262167d"
+    },
+    {
+      "name": "245kmMMTI20261120222543_3.dat",
+      "bytes": 536870912,
+      "sha256": "40fd45fe7fa0ab527050377490efb9f07c0b0a9d3135f6a62ab5d145f1ca1e2a"
+    },
+    {
+      "name": "245kmMMTI20261120222543_4.dat",
+      "bytes": 536870912,
+      "sha256": "f2dbfaf4e2a3ecb3b3aae997b9b4a688d0fc9373a0adc34b92d5fa838dab36ea"
+    },
+    {
+      "name": "245kmMMTI20261120222543_5.dat",
+      "bytes": 536870912,
+      "sha256": "1a260d80bf6aa1ec7d51d2207f90c9c17693605245be8d705309aee4bbef3bc9"
+    },
+    {
+      "name": "245kmMMTI20261120222543_6.dat",
+      "bytes": 536870912,
+      "sha256": "8b436c4776023a94163523ebbb2ccd48135003212c5e129ebe4df39f7210a9b2"
+    },
+    {
+      "name": "245kmMMTI20261120222543_7.dat",
+      "bytes": 536870912,
+      "sha256": "3576a44ecae0c6beabbba3d70edd901d42a618265e345241f13c621016c083a7"
+    },
+    {
+      "name": "245kmMMTI20261120222543_8.dat",
+      "bytes": 536870912,
+      "sha256": "6d7863211a6fcdeb4bcf1b34b42c547fc5d5f576bd1f838b429f998d2e9c0bfd"
+    },
+    {
+      "name": "245kmMMTI20261120222543_9.dat",
+      "bytes": 536870912,
+      "sha256": "348e991138a5dec4c439deb511e575fcf90435e42a7260a916e47cbcd8b3f558"
+    },
+    {
+      "name": "245kmMMTI20261120222543_10.dat",
+      "bytes": 536870912,
+      "sha256": "0bdac5cbf93082a6630573bc691907978e8dafccdd0b6e6080ad4a3a40038671"
+    },
+    {
+      "name": "245kmMMTI20261120222543_11.dat",
+      "bytes": 536870912,
+      "sha256": "cac14cf9778fa6b5c84cf78fe944c725e5ce1fd92efd004d34584db16bca12a4"
+    },
+    {
+      "name": "245kmMMTI20261120222543_12.dat",
+      "bytes": 536870912,
+      "sha256": "a55065e51c012697800f21b6a9db496257ba0a7726d7a2b9c7c704f159c4a3c7"
+    },
+    {
+      "name": "245kmMMTI20261120222543_13.dat",
+      "bytes": 536870912,
+      "sha256": "a04b1240822fc2b5e9ff8f8713bc1ba061234893a98bda48332227f7799eac45"
+    },
+    {
+      "name": "245kmMMTI20261120222543_14.dat",
+      "bytes": 536870912,
+      "sha256": "f3c041b387a16c0827128193724689a1ad49f3e807a00d22a245ef68009803ae"
+    },
+    {
+      "name": "245kmMMTI20261120222543_15.dat",
+      "bytes": 536870912,
+      "sha256": "be513add0f59065b9077be84057e30bdbe8bbb5206ad0cf5931593c5c7026fe6"
+    },
+    {
+      "name": "245kmMMTI20261120222543_16.dat",
+      "bytes": 536870912,
+      "sha256": "5caf2c27a021a1abf8b50ce511eeeaebfc89a52c76f0e1efa06e686b41722c56"
+    },
+    {
+      "name": "245kmMMTI20261120222543_17.dat",
+      "bytes": 536870912,
+      "sha256": "41813581d5b99146d425f824183217927bff230be21b9d5bbc712403dbc30ac7"
+    },
+    {
+      "name": "245kmMMTI20261120222543_18.dat",
+      "bytes": 536870912,
+      "sha256": "455c9f97e4ec44cf9f4d2aa61ed8c3dbb6de088527739c484985d773a9899072"
+    },
+    {
+      "name": "245kmMMTI20261120222543_19.dat",
+      "bytes": 536870912,
+      "sha256": "b00e16542130afb32415b111711af122480cf9639eb9f7a72666fd828d700b10"
+    },
+    {
+      "name": "245kmMMTI20261120222543_20.dat",
+      "bytes": 536870912,
+      "sha256": "2fbed90a9a492cd7ea8f559855b11bd1aeaf25f0037abc1b930cacff07c680fc"
+    },
+    {
+      "name": "245kmMMTI20261120222543_21.dat",
+      "bytes": 536870912,
+      "sha256": "07783dd980a47de6810e494eea1899ac1eb172d40d0aa4545903ba0fd4804611"
+    },
+    {
+      "name": "245kmMMTI20261120222543_22.dat",
+      "bytes": 536870912,
+      "sha256": "42b81d37d921048ede0f8ff17d75ad2a9adcb5dae9409bfc906ac4f8ab978240"
+    },
+    {
+      "name": "245kmMMTI20261120222543_23.dat",
+      "bytes": 536870912,
+      "sha256": "537447129ee4e6bab6ac09ccff2ceda661f8bf72cbe6c8c1056fe52c370250f2"
+    },
+    {
+      "name": "245kmMMTI20261120222543_24.dat",
+      "bytes": 536870912,
+      "sha256": "53480a618a4ee5a0868c4747ee726c82813391063ae6596b2ce1cbccb964f692"
+    },
+    {
+      "name": "245kmMMTI20261120222543_25.dat",
+      "bytes": 536870912,
+      "sha256": "5187f9c55234be9bddd2eb474fb80cda05d7b05673661aec9176e6dd143d6f84"
+    },
+    {
+      "name": "245kmMMTI20261120222543_26.dat",
+      "bytes": 536870912,
+      "sha256": "733d170e5c7a2539a2e996daf5ec0e80885323a1b859d2d028971c63ebc2c766"
+    },
+    {
+      "name": "245kmMMTI20261120222543_27.dat",
+      "bytes": 536870912,
+      "sha256": "2a9b0b9e207a09f7fdb137d1dcfdaa7875a121d545033dcda8ed09108c6e7ceb"
+    },
+    {
+      "name": "245kmMMTI20261120222543_28.dat",
+      "bytes": 536870912,
+      "sha256": "93a068dbf64a4c36e5be8ec4e9bdc8eb85346419858d864763d3742fda07ad7b"
+    },
+    {
+      "name": "245kmMMTI20261120222543_29.dat",
+      "bytes": 536870912,
+      "sha256": "f149b1b9855ab88a87e2bd5b8ae260ba6134a736d1c9f8bfcf19a0bbab4243d3"
+    },
+    {
+      "name": "245kmMMTI20261120222543_30.dat",
+      "bytes": 520093696,
+      "sha256": "55ca0c98207411a321e085169b2e7924508b0349f93c1d92be8cdf2dd4f82d61",
+      "trailing_partial_bytes": 94208
+    },
+    {
+      "name": "245kmMMTI20261120222938_1.dat",
+      "bytes": 536870912,
+      "sha256": "61d268f90b14edc29c742be87392dcd209bef69dfa7caa2f1ffc617a24cadc9a"
+    },
+    {
+      "name": "245kmMMTI20261120222938_2.dat",
+      "bytes": 536870912,
+      "sha256": "20d5ec9a8f610c1dbd1042ba919068c0d6cc2b413cf2027e428552fe042a02b1"
+    },
+    {
+      "name": "245kmMMTI20261120222938_3.dat",
+      "bytes": 536870912,
+      "sha256": "e3658752cd962b6e5f26422ff2753e2509c8a487daa99135cfa8b419ffde7800"
+    },
+    {
+      "name": "245kmMMTI20261120222938_4.dat",
+      "bytes": 536870912,
+      "sha256": "bd681bb5032cbd5a1f1dac360213c2d905f7a42a7f70285627ce445c69d42be6"
+    },
+    {
+      "name": "245kmMMTI20261120222938_5.dat",
+      "bytes": 536870912,
+      "sha256": "6e68e5ba65ac66be444d78a729d7fee9f0501751358a3f73d5616755278e75c4"
+    },
+    {
+      "name": "245kmMMTI20261120222938_6.dat",
+      "bytes": 536870912,
+      "sha256": "6f6262ee12927014e67b72e92c558aa3aaef4ff6813c6239329fd86f1073e651"
+    },
+    {
+      "name": "245kmMMTI20261120222938_7.dat",
+      "bytes": 536870912,
+      "sha256": "769fd6b365a14f29a38eee031e581964cdf9e81d7c960cee59be3b221dfb809e"
+    },
+    {
+      "name": "245kmMMTI20261120222938_8.dat",
+      "bytes": 536870912,
+      "sha256": "6d53d43581c7fd417dfb1017ecbf2657a5eb41c53fcf1b0e03a1982c29466063"
+    },
+    {
+      "name": "245kmMMTI20261120222938_9.dat",
+      "bytes": 536870912,
+      "sha256": "78529c4d6ef519ccdd31bb1e5022c34cece466c66d80a2663bbb98087214edc6"
+    },
+    {
+      "name": "245kmMMTI20261120222938_10.dat",
+      "bytes": 536870912,
+      "sha256": "896ddec5192eba2bd3ab39079a7b17c23e1028dd42812eed4316ba755de8b9ab"
+    },
+    {
+      "name": "245kmMMTI20261120222938_11.dat",
+      "bytes": 536870912,
+      "sha256": "e47d93b389478acac259a669fffc82d1c2942b1fb123f0a2f103113c6d1fc1a7"
+    },
+    {
+      "name": "245kmMMTI20261120222938_12.dat",
+      "bytes": 536870912,
+      "sha256": "fafca68fce0cbab879363feebd4d746e053060b9b73cb3eb5300e597a2c478ae"
+    },
+    {
+      "name": "245kmMMTI20261120222938_13.dat",
+      "bytes": 536870912,
+      "sha256": "37798c851b1e3fdbb41846bf275d00b488d21031eeaf0c592b19606b35097d42"
+    },
+    {
+      "name": "245kmMMTI20261120222938_14.dat",
+      "bytes": 536870912,
+      "sha256": "3f8626516d16ec9ca02b4d3b70419c402cf631f09326450e8fdc4b4a09dd345e"
+    },
+    {
+      "name": "245kmMMTI20261120222938_15.dat",
+      "bytes": 536870912,
+      "sha256": "3bcc3aa62d332dcf7e8182e548599367e2474b2b181ae0464f301d2b3426ce95"
+    },
+    {
+      "name": "245kmMMTI20261120222938_16.dat",
+      "bytes": 536870912,
+      "sha256": "6fd4f5b0963c2e01129918265f27782474bd0e8750c5891a2838dacc8c8f2d95"
+    },
+    {
+      "name": "245kmMMTI20261120222938_17.dat",
+      "bytes": 536870912,
+      "sha256": "b42b0444a534d16f6e71a4f3700e98447169e7561b861f68cb53fb3aacceaee6"
+    },
+    {
+      "name": "245kmMMTI20261120222938_18.dat",
+      "bytes": 536870912,
+      "sha256": "6bd02f18a4726245e488187c73fddba4b7cc6839cdbf914c507ccf08ddab54c5"
+    },
+    {
+      "name": "245kmMMTI20261120222938_19.dat",
+      "bytes": 536870912,
+      "sha256": "ab933a5be3a5048d13183d8f8f9c15cebebecf9956660ee10ae042d92c769087"
+    },
+    {
+      "name": "245kmMMTI20261120222938_20.dat",
+      "bytes": 536870912,
+      "sha256": "c5d67866fe930814416a098dd7582d37b0e380c25679140764394252a4edbd1e"
+    },
+    {
+      "name": "245kmMMTI20261120222938_21.dat",
+      "bytes": 536870912,
+      "sha256": "65f5b382e7cc8829514880223fd8ca9083d73bb60e735ba43955f140a63c2c48"
+    },
+    {
+      "name": "245kmMMTI20261120222938_22.dat",
+      "bytes": 536870912,
+      "sha256": "c6ad04caa1611e8f34963eca69f6075f910ed8f6e5051061b9af6459e5879bea"
+    },
+    {
+      "name": "245kmMMTI20261120222938_23.dat",
+      "bytes": 536870912,
+      "sha256": "ae4d0073009ba65f9375c8ea9c8760019443e6d0c21d8192ce0c78d033315689"
+    },
+    {
+      "name": "245kmMMTI20261120222938_24.dat",
+      "bytes": 536870912,
+      "sha256": "679cc546959d2df35e1aa386452d7f004a34d79e099966798ec4100163b9f843"
+    },
+    {
+      "name": "245kmMMTI20261120222938_25.dat",
+      "bytes": 536870912,
+      "sha256": "67a787588365f321df89d76a9d238c93be31e690063485b9f6cadb9c8b5203f3"
+    },
+    {
+      "name": "245kmMMTI20261120222938_26.dat",
+      "bytes": 536870912,
+      "sha256": "0c939d10c1356e79b9c3df6b7ba86a2c5d3103ec81c2a45c2caecc3c0502a52a"
+    },
+    {
+      "name": "245kmMMTI20261120222938_27.dat",
+      "bytes": 536870912,
+      "sha256": "259f595d615a30387c82213195e98088cabe0ef2f26b716093401b2f1ddc9148"
+    },
+    {
+      "name": "245kmMMTI20261120222938_28.dat",
+      "bytes": 536870912,
+      "sha256": "2f140f65add0091b587ec5457109763a71f23cf3d15b662f43eccbc0546ad86f"
+    },
+    {
+      "name": "245kmMMTI20261120222938_29.dat",
+      "bytes": 536870912,
+      "sha256": "d371497ef1dd2af6a140a65d1c6394136cf19b0d8aa7cdd0be19405d738d26c4"
+    },
+    {
+      "name": "245kmMMTI20261120222938_30.dat",
+      "bytes": 536870912,
+      "sha256": "ee8a98ddf29da65adee699219d1983e109a03879184637c826e04ab2c1fbbac7"
+    },
+    {
+      "name": "245kmMMTI20261120222938_31.dat",
+      "bytes": 536870912,
+      "sha256": "047e88d249e86e519dcafa2b1394a037a0016baaacac708a537a159d977691fa"
+    },
+    {
+      "name": "245kmMMTI20261120222938_32.dat",
+      "bytes": 536870912,
+      "sha256": "12b598a4cb6e60fa59a53a318238e62237700cae24a7027bea1591159fc22d85"
+    },
+    {
+      "name": "245kmMMTI20261120222938_33.dat",
+      "bytes": 536870912,
+      "sha256": "e4a5eb1d4182f7e0e1aa7280e60370146c6f6e82758ff7409c305da4cf345d61"
+    },
+    {
+      "name": "245kmMMTI20261120222938_34.dat",
+      "bytes": 398458880,
+      "sha256": "9f01514f16233aa4d127e81c32e276923f5337e4825ca818188e88a6c765ad7b",
+      "trailing_partial_bytes": 77312
+    },
+    {
+      "name": "245kmMMTI20261120223329_1.dat",
+      "bytes": 536870912,
+      "sha256": "354a2c81c5089da08c6cf448b56978df599b1cb94c2018b0118d61922d567d7f"
+    },
+    {
+      "name": "245kmMMTI20261120223329_2.dat",
+      "bytes": 536870912,
+      "sha256": "ebc9d7ed5bf49affa7ca8e4d22b3b9bbf60226dde52f91e7c1927c63b17d5c88"
+    },
+    {
+      "name": "245kmMMTI20261120223329_3.dat",
+      "bytes": 536870912,
+      "sha256": "ea34a27f59385c1a2a290a7e71b0e3cc2271a5ec789a3a7fb5d3f4dda0db2446"
+    },
+    {
+      "name": "245kmMMTI20261120223329_4.dat",
+      "bytes": 536870912,
+      "sha256": "b3356b57429c24dabe57c3aa8ee62b12a06ed9119fa8e6cf37cc49be5910dc16"
+    },
+    {
+      "name": "245kmMMTI20261120223329_5.dat",
+      "bytes": 536870912,
+      "sha256": "a3e1ac2e53f84afacc603300a97ece06594e01c697c09ee0f1d2e1f6635aa5ab"
+    },
+    {
+      "name": "245kmMMTI20261120223329_6.dat",
+      "bytes": 536870912,
+      "sha256": "7b550625b78db24d1c0da4bc76755ec40df6978efc9fde3af85381f65d125901"
+    },
+    {
+      "name": "245kmMMTI20261120223329_7.dat",
+      "bytes": 536870912,
+      "sha256": "acc8bbdb5a011583183ec5bf71bfe45228525384317e92b9ea3c517d3581c307"
+    },
+    {
+      "name": "245kmMMTI20261120223329_8.dat",
+      "bytes": 536870912,
+      "sha256": "59d7d0376b98823893683cdb597b8f3153f709cbf5435d8b75aa73db004d1ee6"
+    },
+    {
+      "name": "245kmMMTI20261120223329_9.dat",
+      "bytes": 536870912,
+      "sha256": "2d638495345f46236836e3f77df6105ebefcfae3c7d2edc8e83cd28574ff6c8a"
+    },
+    {
+      "name": "245kmMMTI20261120223329_10.dat",
+      "bytes": 536870912,
+      "sha256": "4c42f96b23c93bdecbe1361b5d8258889a77f3cb2e7181f389f98569f94a7261"
+    },
+    {
+      "name": "245kmMMTI20261120223329_11.dat",
+      "bytes": 536870912,
+      "sha256": "8d0ba475ca7f8e4231aa37dc85a4dc0421c7371f2f7b733f446de20dabf5d629"
+    },
+    {
+      "name": "245kmMMTI20261120223329_12.dat",
+      "bytes": 536870912,
+      "sha256": "c9cd10572df99f010a3cd56653bc061c2d3e1cb97d7b83fed6a3ab6e3889863f"
+    },
+    {
+      "name": "245kmMMTI20261120223329_13.dat",
+      "bytes": 536870912,
+      "sha256": "706e6b7987b9914ee009d5ddc3edbc89b0cca398991735254b909a1e5d38eae1"
+    },
+    {
+      "name": "245kmMMTI20261120223329_14.dat",
+      "bytes": 536870912,
+      "sha256": "7cac8cd99286f82d4a0e226f0dd17c87c9f6a190ffd090a6fd90c8174af0a126"
+    },
+    {
+      "name": "245kmMMTI20261120223329_15.dat",
+      "bytes": 536870912,
+      "sha256": "cbb047e0fceaa602e6ceff1aead2b18e34982c43b6ded279fcf19e7b77b8eebf"
+    },
+    {
+      "name": "245kmMMTI20261120223329_16.dat",
+      "bytes": 536870912,
+      "sha256": "bd8d63dccc5e83aa6f8487f518a83cf206276208bd67aa299e5d9097ffefadb8"
+    },
+    {
+      "name": "245kmMMTI20261120223329_17.dat",
+      "bytes": 536870912,
+      "sha256": "01d02cf82e3ec8ca63055903aa9a77ce7d9013b455a705078f1557389c146a3b"
+    },
+    {
+      "name": "245kmMMTI20261120223329_18.dat",
+      "bytes": 536870912,
+      "sha256": "6f19e0fec4929c06c2876610013714aa9c87db8db9000b7f66aeaf6708923113"
+    },
+    {
+      "name": "245kmMMTI20261120223329_19.dat",
+      "bytes": 536870912,
+      "sha256": "c85d5fa06cc03bf7c05fd23c12eb06a1345c35a361dd850d3a036d0b506f507f"
+    },
+    {
+      "name": "245kmMMTI20261120223329_20.dat",
+      "bytes": 536870912,
+      "sha256": "43e667f79b65fb4c7bd79aaabacb6fae96112acbbec8eaad7de64f0ef5f9e6c7"
+    },
+    {
+      "name": "245kmMMTI20261120223329_21.dat",
+      "bytes": 536870912,
+      "sha256": "195ff022bb789ce2371aa7426308503ca3b3c239d7cac1be18d7d3814c15441f"
+    },
+    {
+      "name": "245kmMMTI20261120223329_22.dat",
+      "bytes": 536870912,
+      "sha256": "aa58a87e14e4d18881f68a03f74cd5c96bc54d397534ba537935d08f42355cf9"
+    },
+    {
+      "name": "245kmMMTI20261120223329_23.dat",
+      "bytes": 536870912,
+      "sha256": "393a609817e60a318d3b165d093d2cd5b7c5cad0294c39ca1b227230c54ff85f"
+    },
+    {
+      "name": "245kmMMTI20261120223329_24.dat",
+      "bytes": 536870912,
+      "sha256": "b811f9e706cf8a31f328686e95859961c90e6e2f25a548d764cd4f357f232110"
+    },
+    {
+      "name": "245kmMMTI20261120223329_25.dat",
+      "bytes": 536870912,
+      "sha256": "c70e76d0814a26b84d28b0e394213a9b8cf9d5c14daf84795acf0b7e281ec3e3"
+    },
+    {
+      "name": "245kmMMTI20261120223329_26.dat",
+      "bytes": 536870912,
+      "sha256": "03ecaac0c65deadb9a186f064cc009cbeb117f248ba2ef0c00cb6087920a1f8e"
+    },
+    {
+      "name": "245kmMMTI20261120223329_27.dat",
+      "bytes": 536870912,
+      "sha256": "adb918bad958f10a0cac397caefe4fa5ae1730ff84cd73b559164305f41797df"
+    },
+    {
+      "name": "245kmMMTI20261120223329_28.dat",
+      "bytes": 536870912,
+      "sha256": "2c04a2670e4f0b21adf63b37a2098b6d0b19e32743b592f9f65477888a5e5374"
+    },
+    {
+      "name": "245kmMMTI20261120223329_29.dat",
+      "bytes": 536870912,
+      "sha256": "d97550475ff9b0b87f647df7de76c9f536609da864a0b20025e0f27999c7a38a"
+    },
+    {
+      "name": "245kmMMTI20261120223329_30.dat",
+      "bytes": 536870912,
+      "sha256": "f2a4578e3f28026f88cc8269cf4058cab9c27df4486df593701cb891777b08af"
+    },
+    {
+      "name": "245kmMMTI20261120223329_31.dat",
+      "bytes": 247463936,
+      "sha256": "535109c81a8e136eb332f1405efaa5478514dcdbb2970dba24a811a794d24b51",
+      "trailing_partial_bytes": 103424
+    }
+  ],
+  "outputs": {
+    "blocks_csv": "miyun_channel_delay_blocks.csv",
+    "top_windows_csv": "miyun_channel_delay_top_windows.csv"
+  },
+  "elapsed_seconds": 4060.109898063005,
+  "analysis_status": "full_capture_stream_scan",
+  "interpretation_limit": "No independent hardware delay truth or verified static-reflector labels; D1/D2/D3 and cross-correlation outputs are effective scene-weighted observables."
+}

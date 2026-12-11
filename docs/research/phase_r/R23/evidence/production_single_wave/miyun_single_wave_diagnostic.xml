@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GMTI>
+    <GMTI_parameter>
+        <GMTI_data>none</GMTI_data>
+        <GMTI_data2>none</GMTI_data2>
+        <GMTI_data_new>LOCAL_RAW_ROOT/245kmMMTI20261120222139_1.dat</GMTI_data_new>
+        <Plane_POS>none</Plane_POS>
+        <reffunc_add>none</reffunc_add>
+        <result_add>LOCAL_TEMP_ROOT/production_baseline_20261207</result_add>
+        <pipe_root_path>runtime/gmti_7kg_pipe</pipe_root_path>
+        <pipe_name_prefix>wagmti</pipe_name_prefix>
+        <enable_result_return>false</enable_result_return>
+
+        <isSeparated>separate</isSeparated>
+        <INFO_Type>2</INFO_Type>
+        <scan_mode>electronic</scan_mode>
+        <iq_compose>I+jQ</iq_compose>
+        <iq_data_type>int16</iq_data_type>
+        <isPC>0</isPC>
+        <hasRefFunc>0</hasRefFunc>
+        <info_len>256</info_len>
+
+
+        <pulse_len>8192</pulse_len>
+        <rg_len>1024</rg_len>
+        <range_fft_len>8192</range_fft_len>
+        <range_compress_len>1024</range_compress_len>
+        <pulse_num>256</pulse_num>
+        <read_pulse_num>256</read_pulse_num>
+        <process_pulse_num>256</process_pulse_num>
+        <read_pulse_offset>0</read_pulse_offset>
+        <pulse_dec>1</pulse_dec>
+
+
+        <fc>16.5</fc>
+        <Br>80</Br>
+        <fs>120</fs>
+        <Tr>1</Tr>
+        <PRF>2000</PRF>
+        <sample_delay_us>3.8</sample_delay_us>
+
+
+        <Rmin>570</Rmin>
+        <range_crop_start>0</range_crop_start>
+        <range_contiguous_crop>true</range_contiguous_crop>
+        <rg_st>0</rg_st>
+        <rg_ed>1023</rg_ed>
+
+        <d_chan>0.17</d_chan>
+        <ref_lon>117</ref_lon>
+
+        <ref_H>99</ref_H>
+        <pf>1e-6</pf>
+        <secBias>18</secBias>
+        <skip_pulses>0</skip_pulses>
+        <calib_coef>1.0</calib_coef>
+
+        <wavepos_use_roi>false</wavepos_use_roi>
+        <roi_lat1>40.45121057</roi_lat1>
+        <roi_lng1>116.98377429</roi_lng1>
+        <roi_Ry1>400</roi_Ry1>
+        <roi_Rx1>400</roi_Rx1>
+        <wavepos_st>1</wavepos_st>
+        <wavepos_ed>1</wavepos_ed>
+        <wavepos_skip>1</wavepos_skip>
+        <min_points>6</min_points>
+        <min_len>1</min_len>
+        <squint_side>0</squint_side>
+        <boshu>3.0</boshu>
+        <loc_beam_gate_deg>5</loc_beam_gate_deg>
+        <az_count>26</az_count>
+        <scan_min_deg>-25</scan_min_deg>
+        <scan_max_deg>25</scan_max_deg>
+        <electronic_scan_enable>true</electronic_scan_enable>
+        <scan_start_azimuth_deg>-25</scan_start_azimuth_deg>
+        <scan_step_azimuth_deg>2</scan_step_azimuth_deg>
+        <max_theta>30</max_theta>
+        <period_first>1</period_first>
+        <period_num>26</period_num>
+        <n_tiaoguo>1</n_tiaoguo>
+        <raw_fenbianlv>1</raw_fenbianlv>
+        <week_offset>0</week_offset>
+        <squint_angle>0</squint_angle>
+        <lat_st>2</lat_st>
+        <lat_ed>2</lat_ed>
+        <lon_st>2</lon_st>
+        <lon_ed>2</lon_ed>
+
+
+        <test>0</test>
+        <test_cycle_data_paths />
+        <test_cycle_data_playback>once</test_cycle_data_playback>
+        <selftest_cycle_bytes>0</selftest_cycle_bytes>
+        <shm_read_chunk_bytes>65536</shm_read_chunk_bytes>
+        <selftest>false</selftest>
+        <runtime_mode>release</runtime_mode>
+        <runtime_diagnostics_enabled>false</runtime_diagnostics_enabled>
+        <echo_input_mode>file</echo_input_mode>
+        <shm_name>/time_seq_shm</shm_name>
+        <shm_reconnect_ms>1000</shm_reconnect_ms>
+        <shm_idle_sleep_us>100</shm_idle_sleep_us>
+        <shm_cycle_timeout_ms>0</shm_cycle_timeout_ms>
+        <shm_expected_prt_mode>9</shm_expected_prt_mode>
+        <shm_ins_delay_seconds>0</shm_ins_delay_seconds>
+        <shm_scan_beam_count>26</shm_scan_beam_count>
+        <shm_allow_partial_first_scan>false</shm_allow_partial_first_scan>
+        <new_protocol_velocity_source>header</new_protocol_velocity_source>
+        <new_protocol_channel_count>4</new_protocol_channel_count>
+        <new_protocol_read_channel_1>1</new_protocol_read_channel_1>
+        <new_protocol_read_channel_2>2</new_protocol_read_channel_2>
+        <new_protocol_file_first_beam>1</new_protocol_file_first_beam>
+        <new_protocol_file_scan_beam_count>16</new_protocol_file_scan_beam_count>
+        <new_protocol_file_period_index>0</new_protocol_file_period_index>
+        <new_protocol_gpu_preprocess>0</new_protocol_gpu_preprocess>
+
+
+        <gmti_cancel_mode>legacy_2ch</gmti_cancel_mode>
+        <active_gmti_channel_count>2</active_gmti_channel_count>
+        <channel_position_1_m>0.00</channel_position_1_m>
+        <channel_position_2_m>0.08</channel_position_2_m>
+        <channel_position_3_m>0.16</channel_position_3_m>
+        <three_ch_detect_mode>branch_or</three_ch_detect_mode>
+        <three_ch_cfar_scale>0.4</three_ch_cfar_scale>
+        <three_ch_diag_enable>false</three_ch_diag_enable>
+        <enable_four_channel_fusion>false</enable_four_channel_fusion>
+        <enable_dbs_fusion>true</enable_dbs_fusion>
+        <dbs_mosaic_output_enable>true</dbs_mosaic_output_enable>
+
+        <dbs_mosaic_use_gpu>false</dbs_mosaic_use_gpu>
+
+        <type2_gpu_cycle_buffer_count>1</type2_gpu_cycle_buffer_count>
+        <dbs_geolocation_enable>true</dbs_geolocation_enable>
+        <dbs_ground_projection_enable>true</dbs_ground_projection_enable>
+        <dbs_per_beam_doppler_pointing_enable>false</dbs_per_beam_doppler_pointing_enable>
+        <dbs_mosaic_candidate_enable>true</dbs_mosaic_candidate_enable>
+        <dbs_mosaic_candidate_k>0</dbs_mosaic_candidate_k>
+        <dbs_mosaic_candidate_method>angle_error</dbs_mosaic_candidate_method>
+        <dbs_mosaic_mode>max</dbs_mosaic_mode>
+
+        <dbs_quantization_coefficient>15.0</dbs_quantization_coefficient>
+        <wavepos_parallel>false</wavepos_parallel>
+        <wavepos_parallel_max_workers>1</wavepos_parallel_max_workers>
+    <channel_calibration_enable>true</channel_calibration_enable><channel_calibration_reference_valid>false</channel_calibration_reference_valid></GMTI_parameter>
+</GMTI>
